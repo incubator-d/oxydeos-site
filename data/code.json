@@ -1,14 +1,14 @@
 {
- "ref": "00ff1f1f",
+ "ref": "6cbc81a9",
  "date": "2026-12-06",
  "lignes": {
-  "rust": 390268,
+  "rust": 391367,
   "assembleur": 1021,
   "python": 4023,
   "c": 118
  },
- "part_rust": 0.9869,
- "tests": 3295,
+ "part_rust": 0.987,
+ "tests": 3312,
  "unsafe_noyau": 202,
  "adr": 99,
  "pr": {
@@ -19,7 +19,7 @@
  },
  "issues": {
   "fermees": 136,
-  "ouvertes": 52
+  "ouvertes": 53
  },
  "labels": {
   "oxyde-shell": [
