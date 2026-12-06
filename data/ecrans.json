@@ -1,0 +1,173 @@
+{
+ "note": "Captures publiques : chacune a été regardée avant d'entrer ici ; aucun nom de réseau, de personne, de lieu, aucun code. publish_site.py refuse toute image de ecrans/ absente de cette liste.",
+ "captures": [
+  {
+   "fichier": "1-accueil.jpg",
+   "titre": "Accueil, crépuscule d'été",
+   "legende": "Heure, date, six raccourcis, points de page, recherche.",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "1b-accueil-ete-matin.jpg",
+   "titre": "Accueil, matin d'été",
+   "legende": "Le ciel suit la position réelle du soleil.",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "1c-accueil-ete-midi.jpg",
+   "titre": "Accueil, midi d'été",
+   "legende": "",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "1d-accueil-hiver-midi.jpg",
+   "titre": "Accueil, midi d'hiver",
+   "legende": "",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "1e-accueil-nuit.jpg",
+   "titre": "Accueil, nuit",
+   "legende": "",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "2-applications.jpg",
+   "titre": "Liste des applications",
+   "legende": "Alphabétique, index A-Z à droite, recherche en haut.",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "2b-applications-defilee.jpg",
+   "titre": "Liste, en fin de défilement",
+   "legende": "",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "8b-accord-reseau.jpg",
+   "titre": "Demande d'accès à Internet",
+   "legende": "Au premier usage. Refuser en haut, Autoriser en bas ; un toucher ne compte qu'après 700 ms.",
+   "parcours": "Accueil et navigation"
+  },
+  {
+   "fichier": "3b-reglages-stockage.jpg",
+   "titre": "Stockage",
+   "legende": "Place libre et place prise par chaque application.",
+   "parcours": "Réglages"
+  },
+  {
+   "fichier": "3c-reglages-a-propos.jpg",
+   "titre": "À propos du téléphone",
+   "legende": "Le démarrage non vérifié apparaît en orange.",
+   "parcours": "Réglages"
+  },
+  {
+   "fichier": "7-calculatrice.jpg",
+   "titre": "Calculatrice",
+   "legende": "Le calcul en cours au-dessus du résultat.",
+   "parcours": "Applications du quotidien"
+  },
+  {
+   "fichier": "8-calculatrice-resultat.jpg",
+   "titre": "Calculatrice, résultat",
+   "legende": "",
+   "parcours": "Applications du quotidien"
+  },
+  {
+   "fichier": "9-horloge.jpg",
+   "titre": "Horloge",
+   "legende": "Heure, secondes en orange, date.",
+   "parcours": "Applications du quotidien"
+  },
+  {
+   "fichier": "10-horloge-chrono.jpg",
+   "titre": "Chronomètre",
+   "legende": "Tours avec temps partiel et total.",
+   "parcours": "Applications du quotidien"
+  },
+  {
+   "fichier": "11-horloge-minuteur.jpg",
+   "titre": "Minuteur",
+   "legende": "Ne fonctionne qu'écran allumé pour l'instant.",
+   "parcours": "Applications du quotidien"
+  },
+  {
+   "fichier": "19-agenda-nouveau.jpg",
+   "titre": "Agenda, nouvel évènement",
+   "legende": "Titre, lieu, jour, heure, durée, rappel par boutons − et +.",
+   "parcours": "Applications du quotidien"
+  },
+  {
+   "fichier": "12-moniteur.jpg",
+   "titre": "Ressources",
+   "legende": "Mémoire, charge par cœur, température par cœur, sur deux minutes.",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "13-moniteur-lecture.jpg",
+   "titre": "Lecture au doigt",
+   "legende": "Un doigt sur la courbe donne les valeurs à cet instant.",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "14-moniteur-processus.jpg",
+   "titre": "Processus",
+   "legende": "Triés par processeur, mémoire, stockage ou numéro.",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "15-moniteur-oxyde-shell.jpg",
+   "titre": "Détail d'un processus",
+   "legende": "Utilisation, commande, privilèges, ce qu'il voit.",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "16-moniteur-oxyde-wifi.jpg",
+   "titre": "Détail d'un service confiné",
+   "legende": "",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "17-moniteur-batterie.jpg",
+   "titre": "Batterie",
+   "legende": "Niveau sur 24 h, heure de recharge, ce qui a consommé.",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "17b-moniteur-reseau.jpg",
+   "titre": "Réseau",
+   "legende": "Débit sur deux minutes, puis chaque application.",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "17c-moniteur-reseau-lecture.jpg",
+   "titre": "Réseau, lecture au doigt",
+   "legende": "",
+   "parcours": "Moniteur"
+  },
+  {
+   "fichier": "20-securite.jpg",
+   "titre": "Applications",
+   "legende": "Chacune avec son niveau : confinée à elle-même, ou accès au système.",
+   "parcours": "Sécurité"
+  },
+  {
+   "fichier": "21-securite-reglages.jpg",
+   "titre": "Détail d'une application",
+   "legende": "Ce qu'elle peut faire, les dossiers qu'elle voit, ses privilèges.",
+   "parcours": "Sécurité"
+  },
+  {
+   "fichier": "22-securite-systeme.jpg",
+   "titre": "Système",
+   "legende": "Démarrage vérifié ou non, et chaque service confiné ou non.",
+   "parcours": "Sécurité"
+  },
+  {
+   "fichier": "23-securite-refus.jpg",
+   "titre": "Refus",
+   "legende": "Ce que le noyau et les hôtes d'applications ont refusé, les plus récents d'abord.",
+   "parcours": "Sécurité"
+  }
+ ]
+}

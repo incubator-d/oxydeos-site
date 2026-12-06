@@ -1,0 +1,500 @@
+{
+ "objectif": "OxydeOs 1.0 : un téléphone entièrement fonctionnel au quotidien sur le Pixel 4a, annoncé publiquement mi-janvier 2027",
+ "date": "2026-12-06",
+ "hypotheses": [
+  "3 à 4 agents en parallèle au plus (la limite d'usage a coupé 8 agents deux fois le 2026-12-05)",
+  "le téléphone est un goulot : une session à la fois, de jour ; le son et la SIM demandent l'utilisateur",
+  "« fini » = vérifié sur le téléphone, fusionné, documenté (ADR + README), pas seulement testé sur le PC"
+ ],
+ "semaines": [
+  {
+   "id": "S1",
+   "du": "2026-12-07",
+   "au": "2026-12-13",
+   "titre": "Recette, décisions et son",
+   "items": [
+    {
+     "ref": "recette",
+     "titre": "Recette restante avec l'utilisateur (extinction 3-4, #375 keep-log, 1.x à 5.x)",
+     "h": 8,
+     "user": true,
+     "risque": "faible",
+     "issues": [],
+     "fait": 0.0
+    },
+    {
+     "ref": "décisions",
+     "titre": "Trancher : ADR 0098 memshare, veille profonde par défaut, ADR 0099 (6 points), Argon2id classe Appareil",
+     "h": 1,
+     "user": true,
+     "risque": "faible",
+     "issues": [],
+     "fait": 0.0
+    },
+    {
+     "ref": "#208 #209",
+     "titre": "Son : vote macro refusé par l'ADSP, gel au premier démarrage",
+     "h": 12,
+     "user": true,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 208,
+       "etat": "ouverte"
+      },
+      {
+       "n": 209,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#206 #207",
+     "titre": "Son : micro (TDM) et casque (WCD9375, SoundWire)",
+     "h": 20,
+     "user": true,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 206,
+       "etat": "ouverte"
+      },
+      {
+       "n": 207,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#146",
+     "titre": "Shell : volume, sons du système, voyant du micro",
+     "h": 6,
+     "user": true,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 146,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#297",
+     "titre": "Veille profonde par défaut après une nuit d'endurance",
+     "h": 3,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 297,
+       "etat": "fermée"
+      }
+     ],
+     "fait": 1.0
+    }
+   ],
+   "h": 50,
+   "h_user": 47,
+   "h_faites": 3.0
+  },
+  {
+   "id": "S2",
+   "du": "2026-12-14",
+   "au": "2026-12-20",
+   "titre": "Téléphonie et connectivité",
+   "items": [
+    {
+     "ref": "#123",
+     "titre": "Cellulaire : radio en ligne (memshare, mcfg), SIM, PIN, appels, SMS, données",
+     "h": 40,
+     "user": true,
+     "risque": "élevé",
+     "issues": [
+      {
+       "n": 123,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#60 #172",
+     "titre": "GNSS : position, heure injectée, XTRA en option",
+     "h": 12,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 60,
+       "etat": "ouverte"
+      },
+      {
+       "n": 172,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#304 #84",
+     "titre": "Bluetooth : audio A2DP (SBC), Réglages et commandes rapides",
+     "h": 16,
+     "user": true,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 304,
+       "etat": "ouverte"
+      },
+      {
+       "n": 84,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#301",
+     "titre": "Wi-Fi : débit mesuré puis amélioré ; association après rallumage",
+     "h": 8,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 301,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    }
+   ],
+   "h": 76,
+   "h_user": 56,
+   "h_faites": 0.0
+  },
+  {
+   "id": "S3",
+   "du": "2026-12-21",
+   "au": "2026-12-27",
+   "titre": "Caméra, GPU, performances, autonomie",
+   "items": [
+    {
+     "ref": "#57 #94 #92 #232",
+     "titre": "Caméra : CAMSS, aperçu, prise de vue, voyant imposé par le noyau",
+     "h": 30,
+     "user": false,
+     "risque": "élevé",
+     "issues": [
+      {
+       "n": 57,
+       "etat": "ouverte"
+      },
+      {
+       "n": 94,
+       "etat": "ouverte"
+      },
+      {
+       "n": 92,
+       "etat": "ouverte"
+      },
+      {
+       "n": 232,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#122 #107",
+     "titre": "GPU : composition du shell par défaut après endurance ; imports révoqués",
+     "h": 10,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 122,
+       "etat": "ouverte"
+      },
+      {
+       "n": 107,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#299 #300 #303",
+     "titre": "UFS (aléatoire, écriture, SHA-256 matériel) et démarrage",
+     "h": 14,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 299,
+       "etat": "ouverte"
+      },
+      {
+       "n": 300,
+       "etat": "ouverte"
+      },
+      {
+       "n": 303,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#296 #298",
+     "titre": "Autonomie : repos sous Android, protocole de mesure, une journée réelle",
+     "h": 12,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 296,
+       "etat": "ouverte"
+      },
+      {
+       "n": 298,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    }
+   ],
+   "h": 66,
+   "h_user": 0,
+   "h_faites": 0.0
+  },
+  {
+   "id": "S4",
+   "du": "2026-12-28",
+   "au": "2027-01-03",
+   "titre": "Shell, applications, mises à jour",
+   "items": [
+    {
+     "ref": "#52 #98",
+     "titre": "Shell : navigation Oxyde Flow, tactile trouvé par type",
+     "h": 12,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 52,
+       "etat": "ouverte"
+      },
+      {
+       "n": 98,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#309 #270 #302",
+     "titre": "Navigateur : moteur Blitz, défilement 60 i/s (JavaScript partiel)",
+     "h": 24,
+     "user": false,
+     "risque": "élevé",
+     "issues": [
+      {
+       "n": 309,
+       "etat": "ouverte"
+      },
+      {
+       "n": 270,
+       "etat": "ouverte"
+      },
+      {
+       "n": 302,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#271 #211 #246 #119 #95 #96",
+     "titre": "Applications : comptes et mail, Météo, Lecteur, Cartes (itinéraire, voix)",
+     "h": 20,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 271,
+       "etat": "ouverte"
+      },
+      {
+       "n": 211,
+       "etat": "ouverte"
+      },
+      {
+       "n": 246,
+       "etat": "ouverte"
+      },
+      {
+       "n": 119,
+       "etat": "ouverte"
+      },
+      {
+       "n": 95,
+       "etat": "ouverte"
+      },
+      {
+       "n": 96,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#312",
+     "titre": "Mises à jour par Internet : TLS, service, Réglages, essai sur le téléphone",
+     "h": 10,
+     "user": true,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 312,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#313 #314",
+     "titre": "Accessibilité (taille du texte, contraste) et clavier (correction simple)",
+     "h": 12,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 313,
+       "etat": "ouverte"
+      },
+      {
+       "n": 314,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    }
+   ],
+   "h": 78,
+   "h_user": 10,
+   "h_faites": 0.0
+  },
+  {
+   "id": "S5",
+   "du": "2027-01-04",
+   "au": "2027-01-15",
+   "titre": "Stabilisation et communication",
+   "items": [
+    {
+     "ref": "endurance",
+     "titre": "Une semaine d'usage quotidien par l'utilisateur, corrections",
+     "h": 20,
+     "user": true,
+     "risque": "moyen",
+     "issues": [],
+     "fait": 0.0
+    },
+    {
+     "ref": "#400 #380",
+     "titre": "Dette : tests instables, course du cache ext2",
+     "h": 6,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 400,
+       "etat": "ouverte"
+      },
+      {
+       "n": 380,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "public",
+     "titre": "Dépôt public propre (audit vie privée), site, notes de version 1.0",
+     "h": 10,
+     "user": true,
+     "risque": "moyen",
+     "issues": [],
+     "fait": 0.0
+    },
+    {
+     "ref": "annonce",
+     "titre": "Annonce OxydeOs 1.0 (texte, captures, vidéo, mesures contre Android)",
+     "h": 8,
+     "user": true,
+     "risque": "faible",
+     "issues": [],
+     "fait": 0.0
+    }
+   ],
+   "h": 44,
+   "h_user": 38,
+   "h_faites": 0.0
+  }
+ ],
+ "hors_perimetre": [
+  {
+   "ref": "#306",
+   "titre": "NFC paiement sans contact",
+   "raison": "certification EMV et accord bancaire : hors de portée d'un projet indépendant",
+   "issues": [
+    {
+     "n": 306,
+     "etat": "ouverte"
+    }
+   ]
+  },
+  {
+   "ref": "#305",
+   "titre": "Lecteur d'empreintes",
+   "raison": "dépend d'une application TrustZone propriétaire",
+   "issues": [
+    {
+     "n": 305,
+     "etat": "ouverte"
+    }
+   ]
+  },
+  {
+   "ref": "#310 #311",
+   "titre": "Magasin public et notifications poussées",
+   "raison": "demandent des serveurs et une politique de publication : après la 1.0",
+   "issues": [
+    {
+     "n": 310,
+     "etat": "ouverte"
+    },
+    {
+     "n": 311,
+     "etat": "ouverte"
+    }
+   ]
+  },
+  {
+   "ref": "#308",
+   "titre": "Bootloader verrouillé avec notre clé",
+   "raison": "règle actuelle : ne pas reverrouiller ni écrire avb_custom_key ; décision de l'utilisateur",
+   "issues": [
+    {
+     "n": 308,
+     "etat": "ouverte"
+    }
+   ]
+  }
+ ],
+ "total_h": 314,
+ "total_user_h": 151,
+ "total_faites_h": 3.0
+}

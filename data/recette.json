@@ -1,0 +1,165 @@
+{
+ "source": "base de la recette du tableau de bord privé, relevée le 2026-12-06 ; les notes restent privées",
+ "resultats": {
+  "1-2": {
+   "status": "ok",
+   "heure": "09:01",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-3": {
+   "status": "ok",
+   "heure": "09:01",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-3-cafeine": {
+   "status": "ok",
+   "heure": "09:01",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-4": {
+   "status": "ok",
+   "heure": "09:04",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-5": {
+   "status": "ko",
+   "heure": "08:50",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-agenda": {
+   "status": "ok",
+   "heure": "09:21",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-authentificateur": {
+   "status": "ok",
+   "heure": "09:20",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-cartes": {
+   "status": "ok",
+   "heure": "09:21",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-confidentialite": {
+   "status": "ok",
+   "heure": "09:23",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-developpeur": {
+   "status": "ok",
+   "heure": "09:23",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-horloge": {
+   "status": "ok",
+   "heure": "09:42",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-meteo": {
+   "status": "ok",
+   "heure": "09:14",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-moniteur": {
+   "status": "ko",
+   "heure": "09:41",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-navigateur": {
+   "status": "ok",
+   "heure": "09:15",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-presse-papiers": {
+   "status": "ok",
+   "heure": "09:20",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-presse-papiers-ecran": {
+   "status": "skip",
+   "heure": "10:51",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-reglages": {
+   "status": "ok",
+   "heure": "09:23",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-securite": {
+   "status": "ko",
+   "heure": "09:38",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6-terminal": {
+   "status": "ok",
+   "heure": "09:08",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6a": {
+   "status": "ok",
+   "heure": "09:08",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6b": {
+   "status": "ok",
+   "heure": "09:14",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6c": {
+   "status": "ok",
+   "heure": "09:15",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6d": {
+   "status": "ok",
+   "heure": "09:20",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6e": {
+   "status": "ok",
+   "heure": "09:20",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6f": {
+   "status": "ko",
+   "heure": "09:02",
+   "par": "Claude (toucher simulé)"
+  },
+  "1-6g": {
+   "status": "ok",
+   "heure": "09:23",
+   "par": "Claude (toucher simulé)"
+  },
+  "2-2": {
+   "status": "skip",
+   "heure": "08:49",
+   "par": "Claude (toucher simulé)"
+  },
+  "3-4": {
+   "status": "ok",
+   "heure": "11:40",
+   "par": "toi (bouton de la box), relevé par Claude"
+  },
+  "4-2": {
+   "status": "ok",
+   "heure": "10:34",
+   "par": "Claude (toucher simulé)"
+  },
+  "5-1": {
+   "status": "ok",
+   "heure": "10:55",
+   "par": "Claude (toucher simulé)"
+  },
+  "5-2": {
+   "status": "skip",
+   "heure": "10:52",
+   "par": "Claude (toucher simulé)"
+  },
+  "h-2": {
+   "status": "ok",
+   "heure": "09:01",
+   "par": "Claude (toucher simulé)"
+  }
+ }
+}

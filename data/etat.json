@@ -1,0 +1,437 @@
+{
+ "asOf": "6 décembre 2026, 09 h 10",
+ "head": "main ff116abd",
+ "perfAndroid": [
+  [
+   "UFS, lecture séquentielle",
+   "533 à 560 Mo/s",
+   "502 Mo/s",
+   "o"
+  ],
+  [
+   "UFS, lecture aléatoire 4 Kio",
+   "102 à 105 Mo/s (149,5 dans le premier Gio)",
+   "163 Mo/s",
+   "a"
+  ],
+  [
+   "Repos écran éteint",
+   "67,3 mA, Wi-Fi coupé",
+   "≈ 55 mA",
+   "a"
+  ],
+  [
+   "Veille profonde",
+   "58,8 à 65,2 mA (désactivée par défaut)",
+   "≈ 55 mA",
+   "a"
+  ],
+  [
+   "Shell affiché",
+   "1,7 s après le noyau",
+   "–",
+   "n"
+  ],
+  [
+   "Wi-Fi prêt",
+   "17,1 s après le noyau",
+   "–",
+   "n"
+  ],
+  [
+   "Bluetooth, patch du micrologiciel",
+   "1,06 s (19,9 avant le 5 décembre)",
+   "–",
+   "n"
+  ]
+ ],
+ "drivers": [
+  [
+   "USB gadget (console série)",
+   0.5,
+   "tel",
+   "Terminé sur le téléphone ; anneaux de 16 TRB pour le réseau (#381, ferme #168) : installation en 23,2 s au lieu de 33,2, 24,5 Mio/s ; restent la reproduction de #166 (recette 5.2) et un vrai débranchement."
+  ],
+  [
+   "USB hôte (ADR 0064)",
+   0.25,
+   "qemu",
+   "Clavier de QEMU énuméré ; clavier OTG à essayer sur le téléphone (recette 4.4)."
+  ],
+  [
+   "Stockage UFS",
+   0.5,
+   "tel",
+   "Lecture, écriture, A/B et GPT vérifiés sur le téléphone ; 16 commandes en vol et lecture anticipée (ADR 0102) : 533 à 560 Mo/s en séquentiel (Android 502), 102 à 105 Mo/s en aléatoire 4 Kio (Android 163, #299 ouverte) ; écriture à mesurer (#300), cache ext2 (#380)."
+  ],
+  [
+   "Tactile et boutons",
+   0.5,
+   "tel",
+   "Validé ; balayage redemandé au démarrage s'il reste muet (#363, sur le téléphone) ; reste le doigt gardé pendant Power (recette 1.1)."
+  ],
+  [
+   "Réseau",
+   0.5,
+   "tel",
+   "Deux liens vérifiés sur le téléphone ; débranchement réel à faire."
+  ],
+  [
+   "Modem et Wi-Fi",
+   0.5,
+   "tel",
+   "Wi-Fi tenu 2 h ; coupé, son micrologiciel passe en mode OFF : 67,3 mA au lieu de 85 à 90 (ferme #387) ; WPS au second appui corrigé (#393). Double SIM et modem redémarré sur place (#353) ; radio hors ligne mesurée (ADR 0093), #229 et #231 fermées ; DIAG du modem en cours (#378)."
+  ],
+  [
+   "Énergie",
+   0.5,
+   "tel",
+   "Repos, veille, chargeur vérifiés ; plafond de la batterie (#215) et cellule LSN (#390, rien ne change sur la cellule ATL). Veille profonde (#383) : 58,8 à 65,2 mA, désactivée par défaut. Repos Wi-Fi coupé 67,3 mA. Extinction (#373) : étapes 3 et 4 avec toi ; batterie vide à vérifier."
+  ],
+  [
+   "Capteurs (ADR 0058, 0097)",
+   0.5,
+   "tel",
+   "Registre lu dans persist sur le téléphone, jamais copié (#385) : 120 entrées, six capteurs trouvés, orientation et accéléromètre qui marchent ; proximité côté shell à essayer (1.7)."
+  ],
+  [
+   "Son (ADR 0056)",
+   0.5,
+   "tel",
+   "ADSP stable sur le téléphone ; casque et micros pas encore essayés, CDSP en défaut (recette 2.2)."
+  ],
+  [
+   "Bluetooth (ADR 0057)",
+   0.5,
+   "tel",
+   "Puce, BLE et patch vérifiés ; UART à 3,2 Mbauds sur le téléphone (#397) : patch chargé en 1,06 s au lieu de 19,9 ; le son dans un vrai casque reste à essayer avec toi (#304)."
+  ],
+  [
+   "Caméra (ADR 0060)",
+   0.5,
+   "tel",
+   "Étapes 1 à 5 côté pilote vérifiées ; mémoire après 14 h corrigée (#374) ; modèle de gain de l'IMX363 sur la branche drivers/camera-gain-model, pas essayé (#232) ; recette 1.5 à refaire."
+  ],
+  [
+   "Affichage DSI",
+   0.5,
+   "tel",
+   "Fin d'image par interruption vérifiée ; restent des points du README."
+  ],
+  [
+   "GPU (ADR 0017, 0062, 0063)",
+   0.5,
+   "tel",
+   "Rendu du shell et endurance de 2 h sur le téléphone ; horloges du GPU en veille (#399, ADR 0101) : 113,8 mA écran allumé au lieu de 116,3 ; corrections de la revue de sécurité sur kernel/gpu-revoked-imports, pas encore construites ; pas encore le défaut (#122)."
+  ],
+  [
+   "Vibreur et lampe (ADR 0053)",
+   1,
+   "tel",
+   "Vérifiés sur le téléphone, rien de plus à vérifier."
+  ]
+ ],
+ "security": [
+  [
+   "S1",
+   "Bases rapides",
+   1,
+   "tel",
+   "PAN, KASLR, ASLR, piles de débordement, cargo audit en CI, MAC Wi-Fi par réseau."
+  ],
+  [
+   "S2",
+   "Capacités et IPC (ADR 0035)",
+   1,
+   "tel",
+   "Handles porteurs de droits, espaces de noms, privilèges."
+  ],
+  [
+   "S3",
+   "SMMU pour tous les maîtres DMA (ADR 0036)",
+   1,
+   "tel",
+   "Domaines DMA du Wi-Fi, de l'UFS, de l'USB."
+  ],
+  [
+   "S4",
+   "Pilotes hors du noyau (ADR 0037)",
+   0.5,
+   "tel",
+   "Le modem est sorti (ADR 0040) ; les autres pilotes restent."
+  ],
+  [
+   "S5",
+   "Oxyde Shell confiné (ADR 0080)",
+   1,
+   "tel",
+   "PR #327, vérifiée sur le téléphone."
+  ],
+  [
+   "S6",
+   "Chaîne de confiance (ADR 0085)",
+   0.5,
+   "tel",
+   "Système vérifié, anti-retour et repli sur un bloc abîmé vérifiés sur le téléphone (#335, #344, #355) ; reste le reverrouillage du bootloader, prévu à la fin."
+  ],
+  [
+   "S7",
+   "Données au repos (ADR 0086, 0090)",
+   0.5,
+   "tel",
+   "Vérifié sur le téléphone le 30 (#356) : premier code, migration en place sans dossier laissé en clair, cinq verrouillages, retour arrière complet. Restent le gardien matériel (Titan M étudié, le PIN n'a qu'une limite logicielle) et #358 (keep-log, désactivé par défaut ; correction #375 à essayer avec toi)."
+  ],
+  [
+   "S8",
+   "Interfaces physiques, permissions (ADR 0091)",
+   0.5,
+   "tel",
+   "Fusionné le 30 (#359, #360, #364), vérifié sur le téléphone : code de contrainte (effacement réel essayé), capteurs de mouvement sur accord, retrait de chaque accord dans Réglages, journal des usages étendu, écran verrouillé. Restent les portées fichiers et contacts, avec leurs interfaces, et le micro et la caméra des applications."
+  ]
+ ],
+ "issues": {
+  "oxyde-shell": [
+   41,
+   15
+  ],
+  "oxyde-core": [
+   64,
+   23
+  ],
+  "securite": [
+   26,
+   4
+  ],
+  "tout": [
+   136,
+   52
+  ]
+ },
+ "perf": [
+  [
+   296,
+   "Repos écran éteint sous Android (≈ 55 mA) : 67,3 mA Wi-Fi coupé, 68 à 71 mA associé ; pistes #388 et ADSP proxy = release sans gain",
+   "ouverte"
+  ],
+  [
+   297,
+   "Vraie veille profonde du SoC : 58,8 à 65,2 mA en veille, DDR endormie (#383), désactivée par défaut",
+   "fermée"
+  ],
+  [
+   298,
+   "Autonomie : protocole, puis dépasser Android",
+   "ouverte"
+  ],
+  [
+   299,
+   "UFS : lecture au-delà d'Android : séquentiel 533 à 560 Mo/s (Android 502), atteint ; aléatoire 4 Kio 102 à 105 Mo/s (Android 163), pas encore",
+   "ouverte"
+  ],
+  [
+   300,
+   "UFS : mesurer l'écriture, puis dépasser 247 Mo/s",
+   "ouverte"
+  ],
+  [
+   301,
+   "Wi-Fi : mesurer le débit, puis dépasser Android",
+   "ouverte"
+  ],
+  [
+   302,
+   "Navigateur : 60 images par seconde (27 ms aujourd'hui)",
+   "ouverte"
+  ],
+  [
+   303,
+   "Démarrage complet en moins de 13 s : Wi-Fi prêt à 17,1-17,6 s au lieu de 19,5 (#398) ; ≈ 8 s se passent dans le modem",
+   "ouverte"
+  ],
+  [
+   366,
+   "Rendu partiel dans oxyde-ui (la couche de perf reprise sans Slint)",
+   "ouverte"
+  ]
+ ],
+ "prs": {
+  "total": 213,
+  "merged": 197,
+  "open": 6,
+  "closed": 10,
+  "byHand": [
+   341,
+   342,
+   343
+  ],
+  "window": {
+   "from": 331,
+   "to": 399,
+   "n": 52,
+   "merged": 43,
+   "byHand": 3,
+   "open": [
+    375,
+    378,
+    384,
+    386
+   ],
+   "refused": [
+    365,
+    388
+   ]
+  }
+ },
+ "done": {
+  "n": 98,
+  "tel": 71,
+  "qemu": 20,
+  "pc": 7
+ },
+ "adr": {
+  "n": 99,
+  "v": 45,
+  "p": 31,
+  "q": 9,
+  "c": 3,
+  "a": 2,
+  "r": 6,
+  "x": 3
+ },
+ "waitPhone": [
+  [
+   303,
+   "Démarrage en moins de 13 s",
+   "Wi-Fi prêt à 17,1-17,6 s du noyau au lieu de 19,5 (#398) ; ≈ 8 s se passent dans le modem"
+  ],
+  [
+   299,
+   "UFS en aléatoire",
+   "séquentiel au-delà d'Android (533 à 560 Mo/s) ; aléatoire 4 Kio 102 à 105 Mo/s contre 163"
+  ],
+  [
+   312,
+   "Mises à jour par Internet, suite",
+   "première partie faite sur le PC et sous QEMU (#391, ADR 0099) ; six points attendent ta décision"
+  ],
+  [
+   400,
+   "Tests sous QEMU",
+   "sunfish près de sa limite de 180 s, tests de temps instables"
+  ],
+  [
+   386,
+   "Ce qui tient le CX au repos (PR)",
+   "mesuré (#296) ; la piste ADSP proxy = release ne donne rien de net"
+  ],
+  [
+   384,
+   "Memshare du modem en appât passif (PR, ADR 0096)",
+   "désactivé par défaut ; la taille de 5 Mio attend ta décision (ADR 0098)"
+  ],
+  [
+   378,
+   "DIAG du modem (PR en cours)",
+   "le modem accepte la poignée de main mais n'envoie aucune donnée ; correction en cours"
+  ],
+  [
+   358,
+   "Gel au redémarrage avec keep-log",
+   "correction dans la PR #375, qui attend ton essai ; keep-log désactivé par défaut"
+  ],
+  [
+   232,
+   "Modèle de gain de la caméra",
+   "branche drivers/camera-gain-model poussée sans PR, pas essayée"
+  ],
+  [
+   380,
+   "Cache ext2",
+   "cached_block peut garder un bloc plus ancien que la source"
+  ]
+ ],
+ "decisions": [
+  [
+   "Veille profonde par défaut",
+   "Faite et mesurée (58,8 à 65,2 mA en veille, #383), désactivée par défaut : l'activer ou non."
+  ],
+  [
+   "Memshare du modem : 5 Mio",
+   "ADR 0098 : accorder ou non la région de 5 Mio que le modem demande (PR #384, ADR 0096)."
+  ],
+  [
+   "Mises à jour par Internet : six points",
+   "ADR 0099 §8, première partie fusionnée (#391)."
+  ],
+  [
+   "Classe Appareil sans Argon2id",
+   "Le retirer gagnerait 0,74 s au démarrage."
+  ],
+  [
+   "Répéteur Wi-Fi",
+   "À décider (Wi-Fi)."
+  ],
+  [
+   "S7 : effacement après N codes faux",
+   "L'option existe et elle est désactivée par défaut. L'activer ou non (ADR 0090)."
+  ],
+  [
+   "Modem : le chargeur IPA",
+   "À trancher pour les données mobiles (#231)."
+  ],
+  [
+   "GPT : réparer les bits A/B",
+   "Règle de réparation des seuls bits A/B de boot_a et boot_b proposée dans l'ADR 0026, non appliquée."
+  ],
+  [
+   "Wi-Fi : réseaux cachés",
+   "Envoyer ou non des sondes dirigées pour les réseaux marqués cachés (#219)."
+  ],
+  [
+   "Navigateur : le moteur JavaScript",
+   "Boa ou un autre, à décider avant #309."
+  ],
+  [
+   "Cartes : le service régional",
+   "Adresses BAN, packs routiers, itinéraires : une ADR à écrire et à accepter (#95)."
+  ],
+  [
+   "Clavier : trois mots laissés",
+   "« Dieu », « God », « Gott » restent proposables, à valider (#357)."
+  ],
+  [
+   "Écrans : le retour par le bord droit",
+   "L'inverse d'Android et d'iOS, choix à valider (onglet Écrans)."
+  ]
+ ],
+ "gestures": [
+  [
+   "Un vrai casque Bluetooth",
+   "3,2 Mbauds faits (#397) ; casque en mode appairage pour entendre le son (#304), avec toi."
+  ],
+  [
+   "Extinction, étapes 3 et 4",
+   "#373 fusionnée : « Éteindre » câble débranché reste éteint jusqu'à Power ; les étapes 3 et 4 de #201, avec toi."
+  ],
+  [
+   "Redémarrage qui garde le journal, PR #375",
+   "Plus de verrou, de tas ni de console après l'arrêt (#358) : un redémarrage avec keep-log, avec toi."
+  ],
+  [
+   "La recette",
+   "Les points encore à faire, listés ci-dessus."
+  ],
+  [
+   "Un vrai débranchement du câble",
+   "Wi-Fi associé, écran allumé, une minute débranché (README)."
+  ],
+  [
+   "GPS dehors, puis XTRA",
+   "5 à 10 min dehors ou à une fenêtre ouverte (recette 4.3)."
+  ],
+  [
+   "#166 sur le PC",
+   "Un sudo au clavier du PC pour suspendre le port USB (recette 5.2, laissée faute de mot de passe)."
+  ]
+ ]
+}

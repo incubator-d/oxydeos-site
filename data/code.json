@@ -1,0 +1,38 @@
+{
+ "ref": "ff116abd",
+ "date": "2026-12-06",
+ "lignes": {
+  "rust": 390268,
+  "assembleur": 1021,
+  "c": 118,
+  "python": 3090
+ },
+ "part_rust": 0.9893,
+ "tests": 3295,
+ "unsafe_noyau": 202,
+ "adr": 99,
+ "pr": {
+  "total": 213,
+  "fusionnees": 197,
+  "ouvertes": 6,
+  "fermees_sans_fusion": 10
+ },
+ "issues": {
+  "fermees": 136,
+  "ouvertes": 52
+ },
+ "labels": {
+  "oxyde-shell": [
+   41,
+   15
+  ],
+  "oxyde-core": [
+   64,
+   23
+  ],
+  "securite": [
+   26,
+   4
+  ]
+ }
+}

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OxydeOs, système en Rust</title>
+<meta name="description" content="OxydeOs : un système de téléphone écrit en Rust, du noyau aux applications, sur le Pixel 4a. Ce qui marche, les mesures face à Android, le plan vers la 1.0.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;600&display=swap">
+<style>
+/* VOICE  un projet indépendant qui se présente : calme, précis, chiffres réels et unités du métier
+   IDEA   l'écran d'accueil d'OxydeOs lui-même : la chaîne de montagnes au crépuscule, la nuit en thème sombre
+   PICTURE le Pixel 4a debout sur la crête, son vrai écran d'accueil, puis des barres et colonnes en HTML
+   COLOUR noir du téléphone ou blanc, orange oxyde de l'interface, gris des cartes du shell
+   TYPE   Noto Sans, fine pour les titres comme l'horloge du téléphone, normale pour le texte
+   LAYOUT laptop : titre et chiffres à gauche, téléphone à droite sur la crête ; téléphone : titre, téléphone, chiffres */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#17120f,#f1ede9);--mute:light-dark(#5c544e,#a59d96);
+--line:light-dark(#e6e0da,#2b2b2e);--card:light-dark(#f6f3f0,#1c1c1f);--acc:light-dark(#b4460b,#f39047);
+--fill:#f07c2a;--soft:light-dark(#f7d9c3,#5a3018);--hatch:light-dark(#d9cfc7,#3c3a3a);
+--sky1:light-dark(#1f120d,#04050b);--sky2:light-dark(#7a3313,#0f1530);--sky3:light-dark(#d2661f,#1d2747);
+--m1:light-dark(#4a2416,#191b26);--m2:light-dark(#2c1610,#121219);--m3:var(--bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fill);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:12px}
+h3{font-size:21px;font-weight:600;letter-spacing:0;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute);max-width:62ch;margin-bottom:28px}
+.small{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.top{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);font-size:15px;scrollbar-width:none}
+nav.top a{flex:none;color:var(--ink);text-decoration:none;padding:10px 2px}
+nav.top a:hover{color:var(--acc)}
+nav.top .brand{font-weight:600;margin-right:8px}
+nav.top .brand span{color:var(--acc)}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+/* héros */
+.hero{position:relative;color:#f6efe9;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);overflow:hidden;padding-bottom:0}
+.hero .w{position:relative;z-index:2;display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:200;margin:8px 0 18px}
+.hero h1 b{font-weight:600}
+.hero .lede{color:#e9d9cc}
+.hero .lede strong{color:#fff;font-weight:600}
+.scene{position:absolute;inset:auto 0 0 0;height:62%;z-index:1;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.sun{fill:#f07c2a}.star{fill:#fff;opacity:.7}
+.night{display:none}
+:root[data-theme=dark] .day{display:none}:root[data-theme=dark] .night{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day{display:none}:root:not([data-theme=light]) .night{display:block}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 clamp(36px,5vw,64px);padding:0;list-style:none}
+.figs li{background:rgba(14,10,9,.88);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;backdrop-filter:blur(4px)}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1;color:#fff}
+.figs span{font-size:14px;color:#e4d4c6}
+.phone{position:relative;width:min(290px,64vw);margin:0 auto;padding:9px;border-radius:38px;background:#121214;box-shadow:0 0 0 1px #2c2c30,0 30px 60px -20px rgba(0,0,0,.6)}
+.phone img{border-radius:30px;width:100%;height:auto;aspect-ratio:540/1170}
+.phone::after{content:"";position:absolute;top:22px;left:26px;width:12px;height:12px;border-radius:50%;background:#050505;box-shadow:0 0 0 2px #1e1e22}
+.stand{padding-bottom:clamp(28px,4vw,56px)}
+@media(max-width:899px){.hero .w{grid-template-columns:minmax(0,1fr)}.stand{order:2}.figs{order:3}.phone{width:min(230px,58vw)}}
+/* sections */
+.alt{background:var(--card)}
+.cols{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 8px}
+.seg i{height:38px;border-radius:6px;background:var(--hatch);position:relative;overflow:hidden}
+.seg i b{position:absolute;inset:auto 0 0 0;background:var(--fill)}
+.seg span{font-size:13px;color:var(--mute);text-align:center}
+.slist{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.slist li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.tag{font-size:13px;white-space:nowrap;padding:1px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);align-self:start}
+.tag.tel{background:var(--fill);border-color:var(--fill);color:#1a0e06}
+.tag.part{background:var(--soft);border-color:transparent;color:var(--ink)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--hatch)}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:0;padding:0;list-style:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.works{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:36px}
+@media(max-width:899px){.works{grid-template-columns:minmax(0,1fr)}}
+.works ul{list-style:none;margin:10px 0 0;padding:0}
+.works li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.works li .tag,.slist .tag{flex:none}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--hatch);overflow:hidden}
+.bar b{display:block;height:100%;background:var(--fill);border-radius:7px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 8.5em}.row .bar{grid-column:1/-1;grid-row:2}}
+/* captures */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.gal figure{flex:none;width:clamp(170px,20vw,230px);margin:0;scroll-snap-align:start}
+.gal .phone{width:100%;padding:6px;border-radius:26px}
+.gal .phone img{border-radius:21px}
+.gal .phone::after{top:14px;left:16px;width:8px;height:8px}
+.gal figcaption{font-size:14px;margin-top:10px;line-height:1.4}
+.gal figcaption b{display:block;font-weight:600}
+.gal figcaption span{color:var(--mute)}
+.galnav{display:flex;gap:10px;justify-content:flex-end}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+/* tableaux */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{font-weight:600;font-size:14px;color:var(--mute);border-top:0}
+td.m{font-weight:600}
+.v{font-size:13px;white-space:nowrap;padding:2px 10px;border-radius:99px;display:inline-block}
+.v.o{background:var(--fill);color:#1a0e06}.v.a{background:var(--hatch);color:var(--ink)}.v.e{border:1px solid var(--line);color:var(--mute)}
+sup{font-size:11px;color:var(--mute)}
+.sources{font-size:14px;color:var(--mute);margin-top:18px}
+.sources ol{padding-left:22px;margin:6px 0 0}
+@media(max-width:600px){table{font-size:13.5px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stk td{display:block;position:relative;border:0;padding:3px 0 3px 7.5em}.stk td::before{content:attr(data-l);position:absolute;left:0;top:4px;width:7em;color:var(--mute);font-size:13px;line-height:1.3}.stk td:first-child{padding-left:0;font-size:16px}.stk td:first-child::before{content:none}}
+/* plan */
+.weeks{display:grid;gap:4px;margin:18px 0 10px}
+.wk{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 10em;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wk .h{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.wk .h b{display:block;color:var(--ink);font-weight:600}
+.wk .t{font-size:15px}.wk .t b{display:block}.wk .t span{color:var(--mute);font-size:14px}
+.track{height:26px;position:relative}
+.track .tot{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--hatch);overflow:hidden;display:flex}
+.track .usr{height:100%;background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 11px)}
+.track .done{height:100%;background:var(--fill)}
+@media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr);gap:6px}.wk .h b{display:inline;margin-right:8px}}
+.wkd{columns:3 300px;column-gap:16px;margin-top:28px}
+.wkd section{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;break-inside:avoid;margin-bottom:16px}
+.alt .wkd section{background:var(--bg)}
+.wkd h3{font-size:17px;margin-bottom:4px}
+.wkd ul{list-style:none;padding:0;margin:8px 0 0}
+.wkd li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.wkd li .meta{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.oos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding:0;list-style:none;margin:14px 0 0}
+.oos li{border-left:3px solid var(--line);padding:4px 0 4px 14px;font-size:15px}
+.oos b{display:block}
+/* indicateurs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:18px 0 28px}
+.kpis div{border-top:2px solid var(--ink);padding-top:8px}
+.kpis b{display:block;font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1}
+.kpis span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:899px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.cols-chart{position:relative;display:flex;align-items:flex-end;gap:8px;height:220px;margin:34px 0 6px;border-bottom:1px solid var(--ink)}
+.cols-chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cols-chart .c i{display:block;width:100%;max-width:56px;background:var(--fill);border-radius:5px 5px 0 0}
+.cols-chart .c em{font-style:normal;font-size:13px;margin-bottom:4px;white-space:nowrap}
+.xl{display:flex;gap:8px;font-size:13px;color:var(--mute)}.xl span{flex:1;text-align:center;white-space:nowrap}
+.ref{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.75}
+.ref span{position:absolute;right:0;top:-24px;font-size:13px;background:var(--bg);padding:0 4px;white-space:nowrap}
+.alt .ref span{background:var(--card)}
+.ref.need{border-color:var(--acc)}
+.legend i.k{width:22px;height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:4px}.legend i.k.need{border-color:var(--acc)}
+.mini{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:30px 14px;align-items:end;margin-top:30px}
+.mini .lab{font-size:14px;align-self:center}
+.mini .cs{display:flex;gap:6px;align-items:flex-end;height:64px;border-bottom:1px solid var(--line)}
+.mini .cs i{flex:1;background:var(--fill);border-radius:3px 3px 0 0;position:relative;min-height:1px}
+.mini .cs i.q{background:var(--mute)}
+.mini .cs i em{position:absolute;top:-19px;left:0;right:0;text-align:center;font-style:normal;font-size:12.5px;color:var(--ink)}
+.mini .xl{grid-column:2}
+details{margin-top:14px;font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acc)}
+.cta{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+@media(max-width:899px){.cta{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--fill);color:#1a0e06;font-weight:600;text-decoration:none}
+.cta ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:none}
+@media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(60px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <a class="brand" href="#haut">Oxyde<span>Os</span></a>
+  <a href="#projet">Le projet</a>
+  <a href="#marche">Ce qui marche</a>
+  <a href="#interface">L'interface</a>
+  <a href="#android">Face à Android</a>
+  <a href="#plan">Vers la 1.0</a>
+  <a href="#indicateurs">Indicateurs</a>
+  <a href="tableau-de-bord.html">Tableau de bord</a>
+</nav>
+
+<header class="band hero" id="haut">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+      <g class="night" id="stars"></g>
+      <circle class="sun day" cx="1180" cy="250" r="78"/>
+      <path fill="var(--m1)" d="M0 330 L170 250 L330 330 L520 170 L690 300 L860 210 L1010 300 L1200 190 L1440 310 L1440 520 L0 520Z"/>
+      <path fill="var(--m2)" d="M0 390 L210 300 L400 380 L600 270 L790 380 L980 300 L1170 360 L1330 300 L1440 340 L1440 520 L0 520Z"/>
+      <path fill="var(--m3)" d="M0 460 L200 420 L420 470 L640 400 L860 465 L1080 415 L1290 470 L1440 440 L1440 520 L0 520Z"/>
+    </svg>
+  </div>
+  <div class="w">
+    <div>
+      <h1><b>OxydeOs</b>, un système de téléphone écrit en Rust, du noyau aux applications</h1>
+      <p class="lede">Il tourne sur le <strong>Pixel 4a</strong> (Snapdragon 730G), sans Android ni services Google. Objectif : <strong>OxydeOs 1.0 mi-janvier 2027</strong>, un téléphone utilisable au quotidien. Le code source sera publié avec la 1.0 ; cette page suit l'avancement d'ici là.</p>
+      <ul class="figs">
+        <li><b id="f-rust">98,9 %</b><span>du code en Rust (<span id="f-lignes">390 268</span> lignes)</span></li>
+        <li><b id="f-tel">71 sur 98</b><span>réalisations vérifiées sur le téléphone</span></li>
+        <li><b id="f-heures">332 h</b><span>de travail depuis le 30 octobre 2026</span></li>
+        <li><b id="f-plan">3 h sur 314</b><span>du plan vers la 1.0 faites</span></li>
+      </ul>
+    </div>
+    <div class="stand">
+      <div class="phone">
+        <img class="day" src="ecrans/1-accueil.jpg" width="540" height="1170" alt="Écran d'accueil d'OxydeOs au crépuscule : heure, montagnes, six raccourcis et la recherche.">
+        <img class="night" src="ecrans/1e-accueil-nuit.jpg" width="540" height="1170" alt="Écran d'accueil d'OxydeOs la nuit : ciel étoilé au-dessus des montagnes.">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="projet" aria-labelledby="h-projet">
+  <div class="w">
+    <h2 id="h-projet">Un téléphone à soi, sûr par construction</h2>
+    <p class="lede">OxydeOs n'est pas une variante d'Android : le noyau, les pilotes, le shell et les applications sont écrits pour lui. Seuls les micrologiciels des puces (modem, Wi-Fi, son) restent ceux d'origine.</p>
+    <div class="cols">
+      <div>
+        <h3>Sans Google</h3>
+        <p>Pas de compte, pas de services Google en arrière-plan, pas de magasin imposé. Chaque application vit dans son bac à sable et demande ses accès un par un : Internet site par site, capteurs de mouvement, et chaque accord se retire dans Réglages. Le Moniteur montre ce que fait chaque programme, la page Sécurité ce que chacun peut voir.</p>
+      </div>
+      <div>
+        <h3>La sécurité comme pierre angulaire</h3>
+        <p>Huit étapes, de S1 à S8, guident le travail. <span id="sec-sum">Quatre sont terminées et vérifiées sur le téléphone, quatre le sont en partie.</span></p>
+        <div class="seg" id="sec-seg" aria-hidden="true"></div>
+        <ul class="slist" id="sec-list"></ul>
+      </div>
+      <div>
+        <h3>Le plus en Rust possible</h3>
+        <p>Rust partout où c'est possible, pour écarter des familles entières d'erreurs de mémoire. Le reste : l'assembleur du démarrage et des exceptions, quelques lignes de C, et les outils du PC en Python.</p>
+        <div class="stack" id="lang-bar" role="img" aria-label="Répartition des lignes par langage"></div>
+        <ul class="legend" id="lang-leg"></ul>
+        <p class="small" style="margin-top:12px"><span id="unsafe">202</span> blocs <code>unsafe</code> dans le noyau, comptés à chaque relevé ; <span id="tests">3 295</span> tests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="marche" aria-labelledby="h-marche">
+  <div class="w">
+    <h2 id="h-marche">Ce qui marche aujourd'hui, vérifié sur le téléphone</h2>
+    <p class="lede">« Fini » veut dire vérifié sur le Pixel, pas seulement sous l'émulateur QEMU ni sur le PC. Chaque ligne dit où elle a été vue.</p>
+    <div class="works">
+      <section><h3>Matériel</h3><ul>
+        <li>Écran 60 Hz, tactile deux doigts, luminosité <span class="tag tel">téléphone</span></li>
+        <li>Wi-Fi WPA2 et WPA3, 2,4 et 5 GHz <span class="tag tel">téléphone</span></li>
+        <li>Stockage UFS, 533 à 560 Mo/s en lecture <span class="tag tel">téléphone</span></li>
+        <li>Bluetooth LE, patch chargé en 1,06 s <span class="tag tel">téléphone</span></li>
+        <li>Caméras avant et arrière, flux et photo <span class="tag tel">téléphone</span></li>
+        <li>Capteurs : accéléromètre, gyroscope, lumière, proximité, boussole, baromètre <span class="tag tel">téléphone</span></li>
+        <li>Haut-parleur, vibreur, lampe <span class="tag tel">téléphone</span></li>
+        <li>Charge, limite de fin de charge, températures <span class="tag tel">téléphone</span></li>
+        <li>NFC : lecteur allumé <span class="tag tel">téléphone</span></li>
+      </ul></section>
+      <section><h3>Système</h3><ul>
+        <li>Mises à jour A/B, retour au système qui marche <span class="tag tel">téléphone</span></li>
+        <li>Démarrage vérifié, anti-retour (S6) <span class="tag tel">téléphone</span></li>
+        <li>Chiffrement des données par fichier, code PIN ou phrase (S7) <span class="tag tel">téléphone</span></li>
+        <li>Applications confinées, chacune avec ses accords <span class="tag tel">téléphone</span></li>
+        <li>Veille et réveil par l'alarme ou Power <span class="tag tel">téléphone</span></li>
+        <li>Adresse MAC aléatoire par réseau <span class="tag tel">téléphone</span></li>
+        <li>Presse-papiers qui s'efface seul <span class="tag tel">téléphone</span></li>
+        <li>Paquets signés, accords liés au signataire <span class="tag">QEMU</span></li>
+        <li>Extinction propre à batterie vide <span class="tag">QEMU</span></li>
+      </ul></section>
+      <section><h3>Applications</h3><ul>
+        <li>Navigateur HTTPS, sans JavaScript <span class="tag tel">téléphone</span></li>
+        <li>Météo et pollens <span class="tag tel">téléphone</span></li>
+        <li>Authentificateur et lecture de code QR <span class="tag tel">téléphone</span></li>
+        <li>Terminal <span class="tag tel">téléphone</span></li>
+        <li>Notes, Agenda, Horloge, Calculatrice <span class="tag">QEMU</span></li>
+        <li>Réglages, Moniteur, Sécurité <span class="tag">QEMU</span></li>
+        <li>Mail IMAP et SMTP, Cartes <span class="tag">QEMU</span></li>
+      </ul></section>
+    </div>
+    <h3>Les pilotes, un par un</h3>
+    <p class="small">Plein : vérifié sur le téléphone, rien à reprendre. À moitié : sur le téléphone, des points restent. Au quart : vu sous QEMU seulement.</p>
+    <div class="rows" id="drivers"></div>
+  </div>
+</section>
+
+<section class="band" id="interface" aria-labelledby="h-interface">
+  <div class="w">
+    <h2 id="h-interface">L'interface, telle qu'elle est</h2>
+    <p class="lede">Les écrans du système en novembre 2026, rendus par l'aperçu du projet (le même code de dessin que sur le téléphone) avec des données d'exemple. Le ciel de l'accueil suit la position réelle du soleil.</p>
+    <div class="chips" id="gal-chips" role="group" aria-label="Parcours"></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Captures d'écran, défilement horizontal"></div>
+    <div class="galnav"><button type="button" id="gal-prev" aria-label="Captures précédentes">‹</button><button type="button" id="gal-next" aria-label="Captures suivantes">›</button></div>
+  </div>
+</section>
+
+<section class="band alt" id="android" aria-labelledby="h-android">
+  <div class="w">
+    <h2 id="h-android">Face à Android sur le même téléphone&nbsp;: plus léger, pas encore aussi sobre</h2>
+    <p class="lede">OxydeOs prend 60 fois moins de place sur le stockage, environ 17 fois moins de mémoire, et lit le stockage plus vite en séquentiel. Android reste devant sur la consommation au repos, l'accès aléatoire et le démarrage complet.</p>
+    <div class="scroll"><table class="stk">
+      <thead><tr><th scope="col">Mesure</th><th scope="col">OxydeOs</th><th scope="col">Android</th><th scope="col">Lecture</th></tr></thead>
+      <tbody>
+        <tr><td class="m">Place prise par le système</td><td><span class="num">0,25 Go</span></td><td><span class="num">≈ 15 Go</span><sup>1</sup></td><td><span class="v o">OxydeOs devant</span></td></tr>
+        <tr><td class="m">Mémoire au repos</td><td><span class="num">121 Mio</span>, shell affiché, 31 processus</td><td><span class="num">≈ 2 Go</span> (Android 13, estimation)<sup>5</sup></td><td><span class="v o">OxydeOs devant</span></td></tr>
+        <tr><td class="m">Stockage, lecture séquentielle</td><td><span class="num">533 à 560 Mo/s</span></td><td><span class="num">502 Mo/s</span><sup>1</sup></td><td><span class="v o">OxydeOs devant</span></td></tr>
+        <tr><td class="m">Stockage, lecture aléatoire 4 Kio</td><td><span class="num">102 à 105 Mo/s</span></td><td><span class="num">163 Mo/s</span><sup>1</sup></td><td><span class="v a">Android devant</span></td></tr>
+        <tr><td class="m">Stockage, écriture</td><td>Pas encore mesurée</td><td><span class="num">247 Mo/s</span> en séquentiel<sup>1</sup></td><td><span class="v e">À mesurer</span></td></tr>
+        <tr><td class="m">Courant au repos, écran éteint</td><td><span class="num">67,3 mA</span> Wi-Fi coupé ; <span class="num">58,8 à 65,2 mA</span> en veille profonde, pas encore par défaut</td><td><span class="num">≈ 55 mA</span> (0,21 W en veille)<sup>1</sup></td><td><span class="v a">Android devant</span></td></tr>
+        <tr><td class="m">Autonomie</td><td>≈ 46 h écran éteint (calcul : 3 140 mAh ÷ 68 mA), pas encore d'essai réel</td><td><span class="num">37 h 50</span> écran allumé au minimum<sup>1</sup></td><td><span class="v a">Android devant</span></td></tr>
+        <tr><td class="m">Démarrage</td><td>Shell affiché <span class="num">1,7 s</span> après le noyau ; Wi-Fi prêt à <span class="num">17,1 s</span></td><td><span class="num">12 à 15 s</span> (Android 14 et 15, Pixel récents)<sup>4</sup></td><td><span class="v a">Android devant</span></td></tr>
+        <tr><td class="m">Affichage</td><td><span class="num">59,7 images/s</span>, dalle à <span class="num">60,3 Hz</span></td><td><span class="num">60 Hz</span><sup>1</sup></td><td><span class="v e">À égalité</span></td></tr>
+        <tr><td class="m">Défilement d'une page web</td><td><span class="num">27 ms</span> par image (≈ 37 i/s)</td><td>Calé sur les 60 Hz de l'écran</td><td><span class="v a">Android devant</span></td></tr>
+        <tr><td class="m">Débit Wi-Fi</td><td>Pas encore mesuré</td><td><span class="num">668 Mbit/s</span> en réception<sup>1</sup></td><td><span class="v e">À mesurer</span></td></tr>
+        <tr><td class="m">Bluetooth</td><td>BLE ; patch chargé en <span class="num">1,06 s</span> ; audio à venir</td><td>5.1, aptX HD<sup>3</sup></td><td><span class="v a">Android devant</span></td></tr>
+        <tr><td class="m">Mises à jour</td><td>Développement quotidien</td><td>Arrêtées en août 2023, Android 13 en dernier<sup>2</sup></td><td><span class="v o">OxydeOs devant</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="sources">
+      <p>OxydeOs : mesures faites sur le téléphone du 23 novembre au 5 décembre 2026. Android : chiffres publiés pour le Pixel 4a (Android 10 à 13) ou, faute de mieux, pour des Pixel récents, avec d'autres méthodes ; ordre de grandeur seulement. Les conversions en mA (à 3,85 V) et l'autonomie estimée sont nos calculs.</p>
+      <ol>
+        <li>Notebookcheck, test du Google Pixel 4a : <a href="https://www.notebookcheck.net/Google-Pixel-4a-smartphone-in-review-It-s-not-about-the-megapixels.494895.0.html">notebookcheck.net</a></li>
+        <li>Android Authority, fin de vie du Pixel 4a : <a href="https://androidauthority.com/google-pixel-4a-end-of-life-3366088">androidauthority.com</a></li>
+        <li>HotHardware, test du Pixel 4a : <a href="https://hothardware.com/reviews/google-pixel-4a-review?page=3">hothardware.com</a></li>
+        <li>Yahoo Tech, temps de démarrage d'Android 14 et 15 sur Pixel : <a href="https://tech.yahoo.com/phones/articles/long-slow-push-phones-boot-130016712.html">tech.yahoo.com</a></li>
+        <li>AnswerTabs, mémoire d'Android au repos (estimation communautaire) : <a href="https://www.answertabs.com/android-ram-usage-how-much-ram-does-android-use-on-idle/">answertabs.com</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan" aria-labelledby="h-plan">
+  <div class="w">
+    <h2 id="h-plan">Vers la 1.0&nbsp;: cinq semaines, <span id="p-total">314 h</span> estimées</h2>
+    <p class="lede" id="p-obj">OxydeOs 1.0 : un téléphone entièrement fonctionnel au quotidien sur le Pixel 4a, annoncé publiquement mi-janvier 2027.</p>
+    <ul class="legend"><li><i style="background:var(--fill)"></i>fait, d'après les issues fermées</li><li><i style="background:repeating-linear-gradient(135deg,var(--soft) 0 3px,var(--hatch) 3px 6px)"></i>avec l'utilisateur, téléphone en main (son, SIM, essais)</li><li><i style="background:var(--hatch)"></i>reste à faire</li></ul>
+    <div class="weeks" id="weeks"></div>
+    <p class="small" id="p-note">Une semaine compte ses heures au prorata des issues fermées de chaque élément ; un élément sans issue (recette, décisions, annonce) ne compte qu'une fois marqué fait.</p>
+    <div class="wkd" id="wkd"></div>
+    <h3 style="margin-top:36px">Hypothèses</h3>
+    <ul id="p-hyp" class="small" style="padding-left:20px"></ul>
+    <h3 style="margin-top:28px">Hors de la 1.0, et pourquoi</h3>
+    <ul class="oos" id="oos"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="indicateurs" aria-labelledby="h-ind">
+  <div class="w">
+    <h2 id="h-ind">Indicateurs&nbsp;: le rythme passé suffit, de peu</h2>
+    <p class="lede" id="i-lede">Le temps passé est estimé d'après les commits ; la vélocité vient des pull requests et des issues du dépôt.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div>
+        <h3>Heures par semaine</h3>
+        <p class="small" id="t-method">Commits par date d'auteur ; moins de 2 h entre deux commits = travail continu ; 30 min de plus par session. Une borne basse.</p>
+        <div class="cols-chart" id="t-chart"></div>
+        <div class="xl" id="t-x"></div>
+        <ul class="legend" id="t-key" style="margin-top:12px"></ul>
+        <details><summary>Les valeurs, par mois</summary><div class="scroll"><table><thead><tr><th scope="col">Mois</th><th scope="col">Heures</th><th scope="col">Sessions</th><th scope="col">Jours actifs</th></tr></thead><tbody id="t-mois"></tbody></table></div></details>
+      </div>
+      <div>
+        <h3>Vélocité par semaine</h3>
+        <p class="small">Même échelle pour les trois premières lignes ; la dernière compte les issues encore ouvertes en fin de semaine.</p>
+        <div id="v-chart"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:40px">
+      <div>
+        <h3>Code</h3>
+        <div class="scroll"><table><tbody id="c-table"></tbody></table></div>
+      </div>
+      <div>
+        <h3>Qualité</h3>
+        <div class="scroll"><table><tbody id="q-table"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="detail" aria-labelledby="h-detail">
+  <div class="w cta">
+    <div>
+      <h2 id="h-detail">Tout le détail, dans le tableau de bord</h2>
+      <p class="lede">Le même relevé, sans résumé : chaque pilote et chaque étape de sécurité avec ses restes, les 99 décisions d'architecture (ADR) et leur avancement, la recette sur le téléphone, les écrans parcours par parcours, la comparaison complète avec Android.</p>
+      <a class="btn" href="tableau-de-bord.html">Ouvrir le tableau de bord</a>
+    </div>
+    <ul>
+      <li>Les numéros d'issues et d'ADR renvoient au dépôt du projet, privé jusqu'à la 1.0 : ils sont cités en texte.</li>
+      <li>La recette publiée ne garde que les statuts ; ses notes restent privées.</li>
+      <li>Aucune capture ne montre de nom de réseau, de personne, de lieu ni de code.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="w">
+    <p><b>OxydeOs</b>, projet indépendant. Code source publié avec la 1.0. Site sous licence MIT. <span id="asof">Données relevées le 6 décembre 2026 sur main ff116abd.</span></p>
+    <p>Pixel et Android sont des marques de Google LLC ; OxydeOs n'est lié ni à Google ni à Qualcomm.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr = (x, d = 1) => Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d});
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const dateFr = s => { const [y, m, d] = s.split("-").map(Number); return d + (d === 1 ? "er" : "") + " " + MOIS[m - 1] + (y ? " " + y : ""); };
+const court = s => { const [, m, d] = s.split("-").map(Number); return d + "/" + m; };
+async function charger(nom) { const r = await fetch("data/" + nom + ".json", {cache: "no-cache"}); if (!r.ok) throw new Error(nom + " " + r.status); return r.json(); }
+function essai(f) { try { f(); } catch (e) { console.error(e); } }
+const NOMBRES = ["aucune", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit"];
+const nb = n => NOMBRES[n] || String(n);
+const maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Étiquettes des cellules pour les tableaux empilés sur téléphone.
+essai(() => { for (const t of document.querySelectorAll("table.stk")) { const h = [...t.tHead.rows[0].cells].map(c => c.textContent); for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => c.dataset.l = h[i]); } });
+
+// Étoiles du thème sombre, toujours les mêmes.
+essai(() => { let s = 7, h = ""; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 60; i++) h += '<circle class="star" cx="' + (820 + r() * 620).toFixed(0) + '" cy="' + (r() * 260).toFixed(0) + '" r="' + (0.6 + r() * 1.2).toFixed(1) + '"/>';
+  $("stars").innerHTML = h; });
+
+function securite(etat) {
+  const S = etat.security;
+  $("sec-seg").innerHTML = S.map(s => '<div style="display:grid;gap:4px"><i><b style="height:' + s[2] * 100 + '%"></b></i><span>' + esc(s[0]) + "</span></div>").join("");
+  const finis = S.filter(s => s[2] === 1).length;
+  $("sec-sum").textContent = maj(nb(finis)) + " sont terminées et vérifiées sur le téléphone, " + nb(S.length - finis) + " le sont en partie.";
+  $("sec-list").innerHTML = S.map(s => "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + '</span><span class="tag ' + (s[2] === 1 ? "tel" : "part") + '">' + (s[2] === 1 ? "fait" : "en partie") + "</span></li>").join("");
+}
+
+function langages(code) {
+  const L = code.lignes, tot = Object.values(L).reduce((a, b) => a + b, 0);
+  const coul = {rust: "var(--fill)", assembleur: "var(--acc)", c: "var(--mute)", python: "var(--soft)"};
+  const nom = {rust: "Rust", assembleur: "Assembleur", c: "C", python: "Python (outils)"};
+  const ks = Object.keys(L).sort((a, b) => L[b] - L[a]);
+  $("lang-bar").innerHTML = ks.map(k => '<i style="width:' + (L[k] / tot * 100) + "%;background:" + coul[k] + '"></i>').join("");
+  $("lang-leg").innerHTML = ks.map(k => '<li><i style="background:' + coul[k] + '"></i>' + nom[k] + ' <span class="num">' + fr(L[k], 0) + "</span></li>").join("");
+  $("f-rust").textContent = fr(code.part_rust * 100) + " %";
+  $("f-lignes").textContent = fr(L.rust, 0);
+  $("unsafe").textContent = fr(code.unsafe_noyau, 0);
+  $("tests").textContent = fr(code.tests, 0);
+}
+
+function pilotes(etat) {
+  const lab = {1: "vérifié", 0.5: "en partie", 0.25: "QEMU seulement", 0: "pas commencé"};
+  $("drivers").innerHTML = etat.drivers.map(d => '<div class="row"><span>' + esc(d[0]) + '</span><span class="bar"><b style="width:' + d[1] * 100 + '%"></b></span><span class="small">' + (lab[d[1]] || fr(d[1] * 100) + " %") + "</span></div>").join("");
+  $("f-tel").textContent = etat.done.tel + " sur " + etat.done.n;
+}
+
+function galerie(ec) {
+  const caps = ec.captures, groupes = [...new Set(caps.map(c => c.parcours))];
+  const gal = $("gal");
+  gal.innerHTML = caps.map((c, i) => '<figure data-p="' + esc(c.parcours) + '" id="cap-' + i + '"><div class="phone"><img src="ecrans/' + esc(c.fichier) + '" width="540" height="1170"' + (i > 5 ? ' loading="lazy"' : "") + ' alt="' + esc(c.titre + (c.legende ? " : " + c.legende : "")) + '"></div><figcaption><b>' + esc(c.titre) + "</b><span>" + esc(c.legende || c.parcours) + "</span></figcaption></figure>").join("");
+  $("gal-chips").innerHTML = groupes.map((g, i) => '<button type="button" class="chip" aria-pressed="' + (i === 0) + '" data-g="' + esc(g) + '">' + esc(g) + "</button>").join("");
+  const aller = el => gal.scrollTo({left: el.offsetLeft - gal.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  $("gal-chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    for (const x of $("gal-chips").children) x.setAttribute("aria-pressed", x === b);
+    const f = [...gal.children].find(f => f.dataset.p === b.dataset.g); if (f) aller(f); });
+  const pas = d => gal.scrollBy({left: d * gal.clientWidth * 0.85, behavior: "smooth"});
+  $("gal-prev").onclick = () => pas(-1); $("gal-next").onclick = () => pas(1);
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") { pas(1); e.preventDefault(); } if (e.key === "ArrowLeft") { pas(-1); e.preventDefault(); } });
+  let t; gal.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
+    const vis = [...gal.children].find(f => f.offsetLeft - gal.offsetLeft >= gal.scrollLeft - 10);
+    if (vis) for (const x of $("gal-chips").children) x.setAttribute("aria-pressed", x.dataset.g === vis.dataset.p); }, 120); });
+}
+
+function plan(p) {
+  const max = Math.max(...p.semaines.map(s => s.h));
+  $("p-total").textContent = fr(p.total_h, 0) + " h";
+  $("p-obj").textContent = p.objectif + ".";
+  $("weeks").innerHTML = p.semaines.map(s => '<div class="wk"><div class="t"><b>' + esc(s.id + " · " + s.titre) + "</b><span>du " + esc(dateFr(s.du).replace(/ 20\d\d$/, "")) + " au " + esc(dateFr(s.au)) + '</span></div><div class="track"><div class="tot" style="width:' + (s.h / max * 100) + '%"><span class="done" style="width:' + (s.h_faites / s.h * 100) + '%"></span><span class="usr" style="width:' + (Math.max(0, s.h_user - s.h_faites) / s.h * 100) + '%"></span></div></div><span class="h"><b>' + fr(s.h_faites) + " / " + s.h + " h faites</b>" + s.h_user + " h avec l'utilisateur</span></div>").join("");
+  const etat = i => "#" + i.n + " " + i.etat;
+  $("wkd").innerHTML = p.semaines.map(s => "<section><h3>" + esc(s.id + " · " + s.titre) + '</h3><span class="small">' + s.h + " h, dont " + s.h_user + " h avec l'utilisateur</span><ul>" + s.items.map(it => "<li>" + esc(it.titre) + '<span class="meta">' + it.h + " h · risque " + esc(it.risque) + (it.user ? " · avec l'utilisateur" : "") + (it.issues.length ? " · " + esc(it.issues.map(etat).join(", ")) : "") + (it.fait ? " · fait à " + fr(it.fait * 100, 0) + " %" : "") + "</span></li>").join("") + "</ul></section>").join("");
+  $("p-hyp").innerHTML = p.hypotheses.map(h => "<li>" + esc(h) + "</li>").join("") + "<li>" + fr(p.total_h, 0) + " h en tout, dont " + fr(p.total_user_h, 0) + " h avec l'utilisateur ; " + fr(p.total_faites_h) + " h faites au " + esc(dateFr(p.date)) + ".</li>";
+  $("oos").innerHTML = p.hors_perimetre.map(o => "<li><b>" + esc(o.titre) + "</b>" + esc(o.raison) + ' <span class="small">(' + esc(o.issues.map(etat).join(", ")) + ")</span></li>").join("");
+  $("f-plan").textContent = fr(p.total_faites_h) + " h sur " + fr(p.total_h, 0);
+}
+
+function temps(t, p) {
+  const fin = new Date(2027, 0, 15), auj = new Date(); auj.setHours(0, 0, 0, 0);
+  const semaines = Math.max(1, (fin - auj) / 864e5 / 7);
+  const reste = p.total_h - p.total_faites_h, besoin = reste / semaines;
+  const W = t.par_semaine, max = Math.max(...W.map(w => w.heures), t.rythme_semaine, besoin) * 1.12;
+  $("t-chart").innerHTML = W.map(w => '<div class="c"><em class="num">' + fr(w.heures, 0) + ' h</em><i style="height:' + (w.heures / max * 100) + '%"></i></div>').join("") +
+    '<div class="ref" style="bottom:' + (t.rythme_semaine / max * 100) + '%"></div>' +
+    '<div class="ref need" style="bottom:' + (besoin / max * 100) + '%"></div>';
+  $("t-key").innerHTML = '<li><i class="k"></i>rythme passé, ' + fr(t.rythme_semaine) + ' h par semaine</li><li><i class="k need"></i>nécessaire d\'ici le 15 janvier, ' + fr(besoin, 0) + " h par semaine</li>";
+  $("t-x").innerHTML = W.map(w => "<span>" + court(w.semaine) + "</span>").join("");
+  $("t-mois").innerHTML = t.par_mois.map(m => { const [y, mo] = m.mois.split("-").map(Number); return "<tr><td>" + MOIS[mo - 1] + " " + y + '</td><td class="num">' + fr(m.heures) + ' h</td><td class="num">' + m.sessions + '</td><td class="num">' + m.jours + "</td></tr>"; }).join("");
+  $("f-heures").textContent = fr(t.heures, 0) + " h";
+  $("kpis").innerHTML = [
+    [fr(t.heures) + " h", t.sessions + " sessions sur " + t.jours + " jours actifs, depuis le " + dateFr(t.depuis)],
+    [fr(t.rythme_semaine) + " h", "par semaine en moyenne (" + t.jours_ecoules + " jours écoulés)"],
+    [fr(reste, 0) + " h", "restent au plan, d'ici le 15 janvier 2027"],
+    [fr(besoin, 0) + " h", "par semaine nécessaires, sur " + fr(semaines) + " semaines"],
+  ].map(k => "<div><b>" + esc(k[0]) + "</b><span>" + esc(k[1]) + "</span></div>").join("");
+  $("h-ind").textContent = besoin <= t.rythme_semaine ? "Indicateurs\u00a0: le rythme passé suffit pour la 1.0, de " + fr(t.rythme_semaine - besoin, 0) + " h par semaine" : "Indicateurs\u00a0: il manque " + fr(besoin - t.rythme_semaine, 0) + " h par semaine au rythme passé";
+}
+
+function velocite(v) {
+  const S = v.semaines.filter(s => s.pr_fusionnees || s.issues_ouvertes || s.issues_fermees || s.reste);
+  const series = [["pr_fusionnees", "PR fusionnées", ""], ["issues_fermees", "Issues fermées", ""], ["issues_ouvertes", "Issues ouvertes", "q"], ["reste", "Encore ouvertes", "q"]];
+  const max1 = Math.max(...S.flatMap(s => [s.pr_fusionnees, s.issues_fermees, s.issues_ouvertes])), max2 = Math.max(...S.map(s => s.reste));
+  $("v-chart").innerHTML = '<div class="mini">' + series.map(([k, l, q]) => '<span class="lab">' + l + '</span><div class="cs">' + S.map(s => '<i class="' + q + '" style="height:' + (s[k] / (k === "reste" ? max2 : max1) * 100) + '%"><em>' + s[k] + "</em></i>").join("") + "</div>").join("") + '<div class="xl">' + S.map(s => "<span>" + court(s.semaine) + "</span>").join("") + "</div></div>";
+}
+
+function tables(code, etat, rec) {
+  const L = code.lignes, ligne = (a, b) => "<tr><td>" + esc(a) + '</td><td style="text-align:right;font-variant-numeric:tabular-nums">' + esc(b) + "</td></tr>";
+  $("c-table").innerHTML = [
+    ["Rust", fr(L.rust, 0) + " lignes"], ["Assembleur", fr(L.assembleur, 0) + " lignes"], ["C", fr(L.c, 0) + " lignes"], ["Python (outils du PC)", fr(L.python, 0) + " lignes"],
+    ["Pull requests fusionnées", code.pr.fusionnees + " sur " + code.pr.total], ["Issues fermées", code.issues.fermees + " sur " + (code.issues.fermees + code.issues.ouvertes)],
+    ["Décisions d'architecture (ADR)", code.adr],
+  ].map(r => ligne(r[0], r[1])).join("");
+  const st = {ok: 0, ko: 0, skip: 0}; for (const r of Object.values(rec.resultats)) st[r.status] = (st[r.status] || 0) + 1;
+  const a = etat.adr;
+  $("q-table").innerHTML = [
+    ["Tests automatiques (#[test])", fr(code.tests, 0)], ["Blocs unsafe dans le noyau", fr(code.unsafe_noyau, 0)],
+    ["Recette sur le téléphone", st.ok + " réussis, " + st.ko + " en échec, " + st.skip + " passés"],
+    ["Réalisations vérifiées sur le téléphone", etat.done.tel + " sur " + etat.done.n + " (" + etat.done.qemu + " sous QEMU, " + etat.done.pc + " sur le PC)"],
+    ["ADR réalisées et vérifiées sur le téléphone", a.v + " sur " + a.n + ", " + a.p + " en partie"],
+    ["Étapes de sécurité terminées", etat.security.filter(s => s[2] === 1).length + " sur " + etat.security.length],
+  ].map(r => ligne(r[0], r[1])).join("");
+}
+
+(async () => {
+  const noms = ["etat", "code", "plan", "temps", "velocite", "recette", "ecrans"];
+  const r = await Promise.allSettled(noms.map(charger));
+  const D = {}; noms.forEach((n, i) => { if (r[i].status === "fulfilled") D[n] = r[i].value; else console.error(r[i].reason); });
+  if (D.etat) { essai(() => securite(D.etat)); essai(() => pilotes(D.etat)); }
+  if (D.code) essai(() => langages(D.code));
+  if (D.ecrans) essai(() => galerie(D.ecrans));
+  if (D.plan) essai(() => plan(D.plan));
+  if (D.temps && D.plan) essai(() => temps(D.temps, D.plan));
+  if (D.velocite) essai(() => velocite(D.velocite));
+  if (D.code && D.etat && D.recette) essai(() => tables(D.code, D.etat, D.recette));
+  if (D.etat && D.code) essai(() => { $("asof").textContent = "Données relevées le " + D.etat.asOf + " sur main " + D.code.ref + "."; });
+})();
+}
+</script>
+</body>
+</html>

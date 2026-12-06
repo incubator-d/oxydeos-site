@@ -1,0 +1,47 @@
+{
+ "ref": "ff116abd",
+ "semaines": [
+  {
+   "semaine": "2026-10-26",
+   "pr_fusionnees": 0,
+   "issues_ouvertes": 0,
+   "issues_fermees": 0,
+   "reste": 0
+  },
+  {
+   "semaine": "2026-11-02",
+   "pr_fusionnees": 46,
+   "issues_ouvertes": 38,
+   "issues_fermees": 17,
+   "reste": 21
+  },
+  {
+   "semaine": "2026-11-09",
+   "pr_fusionnees": 56,
+   "issues_ouvertes": 53,
+   "issues_fermees": 41,
+   "reste": 33
+  },
+  {
+   "semaine": "2026-11-16",
+   "pr_fusionnees": 33,
+   "issues_ouvertes": 47,
+   "issues_fermees": 10,
+   "reste": 70
+  },
+  {
+   "semaine": "2026-11-23",
+   "pr_fusionnees": 35,
+   "issues_ouvertes": 39,
+   "issues_fermees": 52,
+   "reste": 57
+  },
+  {
+   "semaine": "2026-11-30",
+   "pr_fusionnees": 27,
+   "issues_ouvertes": 11,
+   "issues_fermees": 16,
+   "reste": 52
+  }
+ ]
+}
