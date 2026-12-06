@@ -1,20 +1,20 @@
 {
- "ref": "ff116abd",
+ "ref": "00ff1f1f",
  "date": "2026-12-06",
  "lignes": {
   "rust": 390268,
   "assembleur": 1021,
-  "c": 118,
-  "python": 3090
+  "python": 4023,
+  "c": 118
  },
- "part_rust": 0.9893,
+ "part_rust": 0.9869,
  "tests": 3295,
  "unsafe_noyau": 202,
  "adr": 99,
  "pr": {
   "total": 213,
-  "fusionnees": 197,
-  "ouvertes": 6,
+  "fusionnees": 198,
+  "ouvertes": 5,
   "fermees_sans_fusion": 10
  },
  "issues": {
