@@ -1,16 +1,16 @@
 {
- "ref": "a92161a5",
+ "ref": "fd7dede0",
  "date": "2026-12-06",
  "lignes": {
-  "rust": 391859,
+  "rust": 392334,
   "assembleur": 1021,
   "python": 4023,
   "c": 118
  },
  "part_rust": 0.987,
- "tests": 3316,
+ "tests": 3319,
  "unsafe_noyau": 202,
- "adr": 99,
+ "adr": 100,
  "pr": {
   "total": 213,
   "fusionnees": 198,
