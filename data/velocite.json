@@ -42,6 +42,13 @@
    "issues_ouvertes": 12,
    "issues_fermees": 16,
    "reste": 53
+  },
+  {
+   "semaine": "2026-12-07",
+   "pr_fusionnees": 0,
+   "issues_ouvertes": 0,
+   "issues_fermees": 0,
+   "reste": 53
   }
  ]
 }

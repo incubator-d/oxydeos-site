@@ -1,6 +1,6 @@
 {
  "ref": "fd7dede0",
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "lignes": {
   "rust": 392334,
   "assembleur": 1021,
@@ -14,8 +14,8 @@
  "pr": {
   "total": 213,
   "fusionnees": 198,
-  "ouvertes": 5,
-  "fermees_sans_fusion": 10
+  "ouvertes": 4,
+  "fermees_sans_fusion": 11
  },
  "issues": {
   "fermees": 136,
