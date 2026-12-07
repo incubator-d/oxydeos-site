@@ -1,6 +1,6 @@
 {
- "asOf": "6 décembre 2026, 09 h 10",
- "head": "main 278504b3",
+ "asOf": "7 décembre 2026, 07 h 45",
+ "head": "main b9b275a5",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -22,7 +22,7 @@
   ],
   [
    "Veille profonde",
-   "58,8 à 65,2 mA (désactivée par défaut)",
+   "61,4 mA en moyenne (active par défaut depuis le 6 décembre)",
    "≈ 55 mA",
    "a"
   ],
@@ -80,13 +80,13 @@
    "Modem et Wi-Fi",
    0.5,
    "tel",
-   "Wi-Fi tenu 2 h ; coupé, son micrologiciel passe en mode OFF : 67,3 mA au lieu de 85 à 90 (ferme #387) ; WPS au second appui corrigé (#393). Double SIM et modem redémarré sur place (#353) ; radio hors ligne mesurée (ADR 0093), #229 et #231 fermées ; DIAG du modem en cours (#378)."
+   "Wi-Fi tenu 2 h ; coupé, son micrologiciel passe en mode OFF : 67,3 mA au lieu de 85 à 90 (ferme #387) ; WPS au second appui corrigé (#393). Double SIM et modem redémarré sur place (#353) ; radio hors ligne mesurée (ADR 0093), #229 et #231 fermées ; DIAG du modem en cours (#378). Un démarrage sur 18 : modem tombé deux fois, Wi-Fi jamais revenu (#402). Memshare de 5 Mio décidé, à faire avec le cellulaire (#123)."
   ],
   [
    "Énergie",
    0.5,
    "tel",
-   "Repos, veille, chargeur vérifiés ; plafond de la batterie (#215) et cellule LSN (#390, rien ne change sur la cellule ATL). Veille profonde (#383) : 58,8 à 65,2 mA, désactivée par défaut. Repos Wi-Fi coupé 67,3 mA. Extinction (#373) : étapes 3 et 4 avec toi ; batterie vide à vérifier."
+   "Repos, veille, chargeur vérifiés ; plafond de la batterie (#215) et cellule LSN (#390, rien ne change sur la cellule ATL). Veille profonde active par défaut depuis le 6 décembre : 61,4 mA en moyenne en veille (retour possible par oxyde.deep_suspend=off). Repos Wi-Fi coupé 67,3 mA. Extinction (#373) : étapes 3 et 4 avec toi ; batterie vide à vérifier."
   ],
   [
    "Capteurs (ADR 0058, 0097)",
@@ -98,7 +98,7 @@
    "Son (ADR 0056)",
    0.5,
    "tel",
-   "ADSP stable sur le téléphone ; casque et micros pas encore essayés, CDSP en défaut (recette 2.2)."
+   "ADSP stable sur le téléphone. Refus du vote du macro (#208) : 0 sur 443 votes sous OxydeOs, 4 démarrages sur 9 sous Linux ; garde fusionnée (250 ms après chaque avis du CDSP). Micro RT5514P reconnu, port accepté par l'AFE, aucun échantillon lu (#206). Codec du casque WCD9375 détecté sur SoundWire pour la première fois (#207). Restent les essais à l'oreille avec toi (lecture, record 3s, casque branché, #146)."
   ],
   [
    "Bluetooth (ADR 0057)",
@@ -179,7 +179,7 @@
    "Données au repos (ADR 0086, 0090)",
    0.5,
    "tel",
-   "Vérifié sur le téléphone le 30 (#356) : premier code, migration en place sans dossier laissé en clair, cinq verrouillages, retour arrière complet. Restent le gardien matériel (Titan M étudié, le PIN n'a qu'une limite logicielle) et #358 (keep-log, désactivé par défaut ; correction #375 à essayer avec toi)."
+   "Vérifié sur le téléphone le 30 (#356) : premier code, migration en place sans dossier laissé en clair, cinq verrouillages, retour arrière complet. Classe Appareil sans Argon2id depuis le 6 décembre : clé en 6 à 9 ms au lieu de 775, protecteur converti en place sur le téléphone. Restent le gardien matériel (Titan M étudié, le PIN n'a qu'une limite logicielle) et #358 (keep-log, désactivé par défaut ; correction #375 à essayer avec toi)."
   ],
   [
    "S8",
@@ -215,7 +215,7 @@
   ],
   [
    297,
-   "Vraie veille profonde du SoC : 58,8 à 65,2 mA en veille, DDR endormie (#383), désactivée par défaut",
+   "Vraie veille profonde du SoC : DDR endormie (#383), active par défaut depuis le 6 décembre, 61,4 mA en moyenne en veille",
    "fermée"
   ],
   [
@@ -283,13 +283,13 @@
   }
  },
  "done": {
-  "n": 98,
-  "tel": 71,
+  "n": 103,
+  "tel": 74,
   "qemu": 20,
-  "pc": 7
+  "pc": 9
  },
  "adr": {
-  "n": 99,
+  "n": 100,
   "v": 45,
   "p": 31,
   "q": 9,
@@ -312,7 +312,7 @@
   [
    312,
    "Mises à jour par Internet, suite",
-   "première partie faite sur le PC et sous QEMU (#391, ADR 0099) ; six points attendent ta décision"
+   "première partie faite sur le PC et sous QEMU (#391, ADR 0099) ; tes six décisions sont inscrites dans l'ADR 0099 §8, la suite reste à écrire"
   ],
   [
    400,
@@ -327,7 +327,7 @@
   [
    384,
    "Memshare du modem en appât passif (PR, ADR 0096)",
-   "désactivé par défaut ; la taille de 5 Mio attend ta décision (ADR 0098)"
+   "désactivé par défaut ; 5 Mio décidés (ADR 0098), à faire avec le cellulaire (#123, S2)"
   ],
   [
    378,
@@ -348,25 +348,19 @@
    380,
    "Cache ext2",
    "cached_block peut garder un bloc plus ancien que la source"
+  ],
+  [
+   402,
+   "Modem : initialisation bloquée",
+   "un démarrage sur 18 : modem tombé deux fois de suite, Wi-Fi jamais revenu"
+  ],
+  [
+   209,
+   "Gel au premier démarrage après un flash",
+   "aucun gel en 18 démarrages, dont 4 premiers après flash ; l'issue reste ouverte"
   ]
  ],
  "decisions": [
-  [
-   "Veille profonde par défaut",
-   "Faite et mesurée (58,8 à 65,2 mA en veille, #383), désactivée par défaut : l'activer ou non."
-  ],
-  [
-   "Memshare du modem : 5 Mio",
-   "ADR 0098 : accorder ou non la région de 5 Mio que le modem demande (PR #384, ADR 0096)."
-  ],
-  [
-   "Mises à jour par Internet : six points",
-   "ADR 0099 §8, première partie fusionnée (#391)."
-  ],
-  [
-   "Classe Appareil sans Argon2id",
-   "Le retirer gagnerait 0,74 s au démarrage."
-  ],
   [
    "Répéteur Wi-Fi",
    "À décider (Wi-Fi)."
@@ -420,6 +414,10 @@
   [
    "La recette",
    "Les points encore à faire, listés ci-dessus."
+  ],
+  [
+   "Le son, à l'oreille",
+   "Une lecture avec la garde du vote (#208) ; record 3s en mode niveaux seulement ; casque branché puis débranché, headset_bias = on (#207) ; volume, carillon et voyant du micro (#146)."
   ],
   [
    "Un vrai débranchement du câble",

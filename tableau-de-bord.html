@@ -8,30 +8,30 @@
 <title>OxydeOs, tableau de bord</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;600&family=Noto+Sans+Mono:wght@400;500&display=swap">
 <style>
 
 /* Layout: one reading column for a phone first; a sticky row of tabs; the summary tab opens on the overall bar, then one bar per domain with its formula under it. */
 :root {
-  --bg: #f6f3ef; --surface: #ece6df; --raised: #fbf9f6; --fg: #1b1714; --muted: #6b6159; --line: #d8cfc5;
-  --accent: #c2510f; --other: #4f6472; --ok: #2f7a3e; --todo: #9a6a12; --ko: #b3261e;
-  --accent-soft: #f6e3d6; --phone: #0b0b0c;
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #ffffff; --surface: #f6f3f0; --raised: #fbfaf8; --fg: #17120f; --muted: #5c544e; --line: #e6e0da;
+  --accent: #b4460b; --other: #4f6472; --ok: #2f7a3e; --todo: #9a6a12; --ko: #b3261e;
+  --accent-soft: #f7d9c3; --phone: #0b0b0c;
+  --font-display: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ink: var(--fg); --display: var(--font-display); --body: var(--font-body); --mono: var(--font-mono);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111012; --surface: #1c1a1d; --raised: #171518; --fg: #eeeae6; --muted: #a39b93; --line: #2f2b2e;
-    --accent: #f07a28; --other: #93abbb; --ok: #6fc07f; --todo: #e0b252; --ko: #ff8a7a;
-    --accent-soft: #3a2616; --phone: #000; color-scheme: dark;
+    --bg: #0c0c0d; --surface: #1c1c1f; --raised: #151517; --fg: #f1ede9; --muted: #a59d96; --line: #2b2b2e;
+    --accent: #f39047; --other: #93abbb; --ok: #6fc07f; --todo: #e0b252; --ko: #ff8a7a;
+    --accent-soft: #5a3018; --phone: #000; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111012; --surface: #1c1a1d; --raised: #171518; --fg: #eeeae6; --muted: #a39b93; --line: #2f2b2e;
-  --accent: #f07a28; --other: #93abbb; --ok: #6fc07f; --todo: #e0b252; --ko: #ff8a7a;
-  --accent-soft: #3a2616; --phone: #000; color-scheme: dark;
+  --bg: #0c0c0d; --surface: #1c1c1f; --raised: #151517; --fg: #f1ede9; --muted: #a59d96; --line: #2b2b2e;
+  --accent: #f39047; --other: #93abbb; --ok: #6fc07f; --todo: #e0b252; --ko: #ff8a7a;
+  --accent-soft: #5a3018; --phone: #000; color-scheme: dark;
 }
 html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4rem); }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
@@ -485,9 +485,9 @@ a.chip:hover { background: var(--line); }
 .v-etat .stack > .annex { margin-top: 0.5rem; }
 
 /* Plan and indicators tabs */
-:root { --c1: #c2510f; --c2: #2f6aa8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #e0661f; --c2: #4f8fd6; } }
-:root[data-theme="dark"] { --c1: #e0661f; --c2: #4f8fd6; }
+:root { --c1: #f07c2a; --c2: #2f6aa8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c1: #f07c2a; --c2: #4f8fd6; } }
+:root[data-theme="dark"] { --c1: #f07c2a; --c2: #4f8fd6; }
 .dash .lede-s { color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
 .dash ul.hyp { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.95rem; }
 .week { border-top: 2px solid var(--fg); padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -528,13 +528,57 @@ a.chip:hover { background: var(--line); }
 .cmp-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4.5rem; gap: 0.6rem; align-items: center; font-size: 0.88rem; }
 .cmp-row .v { font-family: var(--font-mono); font-size: 0.82rem; text-align: right; font-variant-numeric: tabular-nums; }
 .tip-box { position: fixed; z-index: 20; pointer-events: none; background: var(--fg); color: var(--bg); font-family: var(--font-mono); font-size: 0.74rem; padding: 0.3rem 0.5rem; border-radius: 4px; max-width: 16rem; }
+
+/* Harmonisation avec la page d'accueil (index.html) : Noto Sans, titres fins, chiffres légers, orange oxyde,
+   fond blanc ou noir, la même barre de navigation en haut ; les onglets soulignés comme ses liens. */
+body { font-size: 16.5px; line-height: 1.6; }
+code, kbd, .mono { font-family: "Noto Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }
+nav.site { display: flex; gap: 6px 18px; align-items: center; overflow-x: auto; padding: 10px max(5vw, 16px); padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); background: var(--bg); border-bottom: 1px solid var(--line); font-family: var(--font-body); font-size: 15px; scrollbar-width: none; }
+nav.site::-webkit-scrollbar { display: none; }
+nav.site a { flex: none; color: var(--fg); text-decoration: none; padding: 10px 2px; }
+nav.site a:hover, nav.site a[aria-current="page"] { color: var(--accent); }
+nav.site .brand { font-weight: 600; margin-right: 8px; }
+nav.site .brand span { color: var(--accent); }
+nav.site a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.shell-w { max-width: 1240px; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: clamp(28px, 4vw, 56px) 1rem; gap: 0.6rem; }
+.top .mark { font-family: var(--font-body); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--muted); margin: 0; }
+.top h1 { font-family: var(--font-body); font-weight: 200; font-size: clamp(36px, 5vw, 58px); line-height: 1.05; letter-spacing: -0.02em; }
+.top h1 b { font-weight: 600; }
+.top .asof { font-size: 15px; max-width: 68ch; }
+nav.tabs .shell-w { gap: 0 1.4rem; padding-block: 0; }
+nav.tabs a { font-family: var(--font-body); font-weight: 400; font-size: 15px; border: 0; border-radius: 0; border-bottom: 2px solid transparent; padding: 0.8rem 0 calc(0.8rem - 2px); min-height: 0; }
+nav.tabs a[aria-current="page"] { background: none; color: var(--accent); border-bottom-color: var(--accent); }
+nav.tabs a:not([aria-current="page"]):hover { color: var(--accent); }
+nav.tabs .n { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.dash h2, .fold-h h2, .rec h2, .v-etat h2, .v-android h2 { font-family: var(--font-body); font-weight: 300; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.015em; line-height: 1.15; }
+.dash h3, .test h3, .v-etat h3, .v-android h3, .rec .part-h, .week-h h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+.v-etat h1, .v-android h2.h1, .v-ecrans header.top h2.h1 { font-family: var(--font-body); font-weight: 200; letter-spacing: -0.02em; }
+.global .pct, .domain .v, .fact b, .v-etat .sum-n, .v-android .big { font-family: var(--font-body); font-weight: 300; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.v-android .never b, .v-ecrans .panel li b, .items .t { font-weight: 600; }
+.tab.v-etat.shell-w, .tab.v-android.shell-w { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+.v-etat .page, .v-android .page { max-width: none !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; padding-top: 0.5rem !important; }
+.tab p { max-width: 82ch; }
+.tab.v-ecrans { max-width: 1240px; }
+.tab.v-ecrans .wrap { max-width: none; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+.v-ecrans .pitch-short { font-weight: 300; font-family: var(--font-body); }
 </style>
 
 </head>
 <body>
+<nav class="site" aria-label="Site">
+  <a class="brand" href="index.html">Oxyde<span>Os</span></a>
+  <a href="index.html#projet">Le projet</a>
+  <a href="index.html#marche">Ce qui marche</a>
+  <a href="index.html#interface">L'interface</a>
+  <a href="index.html#android">Face à Android</a>
+  <a href="index.html#plan">Vers la 1.0</a>
+  <a href="index.html#indicateurs">Indicateurs</a>
+  <a href="tableau-de-bord.html" aria-current="page">Tableau de bord</a>
+</nav>
 <header class="top shell-w">
-  <div class="mark"><a href="index.html">← OxydeOs</a> · Pixel 4a « sunfish »</div>
-  <h1>Oxyde<span>Os</span>, tableau de bord</h1>
+  <p class="mark">Pixel 4a « sunfish » · le suivi du projet, chiffre par chiffre</p>
+  <h1><b>OxydeOs</b>, tableau de bord</h1>
   <p class="asof" id="asof">Relevé le 29 novembre 2026.</p>
 </header>
 
