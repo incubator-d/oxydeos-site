@@ -1,10 +1,10 @@
 {
- "ref": "fd7dede0",
+ "ref": "278504b3",
  "date": "2026-12-07",
  "lignes": {
   "rust": 392334,
   "assembleur": 1021,
-  "python": 4023,
+  "python": 4041,
   "c": 118
  },
  "part_rust": 0.987,
