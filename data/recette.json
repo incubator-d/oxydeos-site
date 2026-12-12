@@ -1,6 +1,11 @@
 {
- "source": "base de la recette du tableau de bord privé, relevée le 2026-12-06 ; les notes restent privées",
+ "source": "base de la recette du tableau de bord privé, relevée le 2026-12-12 ; les notes restent privées",
  "resultats": {
+  "1-1": {
+   "status": "ok",
+   "heure": "10:15",
+   "par": "l'utilisateur ; relevé par Claude (console)"
+  },
   "1-2": {
    "status": "ok",
    "heure": "09:01",
@@ -23,8 +28,8 @@
   },
   "1-5": {
    "status": "ko",
-   "heure": "08:50",
-   "par": "Claude (toucher simulé)"
+   "heure": "10:49",
+   "par": "l'utilisateur (téléphone face à la lumière) ; relevé par Claude (console)"
   },
   "1-6-agenda": {
    "status": "ok",
@@ -77,9 +82,9 @@
    "par": "Claude (toucher simulé)"
   },
   "1-6-presse-papiers-ecran": {
-   "status": "skip",
-   "heure": "10:51",
-   "par": "Claude (toucher simulé)"
+   "status": "ok",
+   "heure": "10:18",
+   "par": "l'utilisateur"
   },
   "1-6-reglages": {
    "status": "ok",
@@ -131,10 +136,25 @@
    "heure": "09:23",
    "par": "Claude (toucher simulé)"
   },
+  "1-7": {
+   "status": "ok",
+   "heure": "10:46",
+   "par": "l'utilisateur ; relevé par Claude (console)"
+  },
+  "2-1": {
+   "status": "ok",
+   "heure": "10:28",
+   "par": "l'utilisateur ; relevé par Claude (console)"
+  },
   "2-2": {
    "status": "skip",
    "heure": "08:49",
    "par": "Claude (toucher simulé)"
+  },
+  "2-3": {
+   "status": "ko",
+   "heure": "10:35",
+   "par": "l'utilisateur ; relevé par Claude (console)"
   },
   "3-4": {
    "status": "ok",
@@ -145,6 +165,11 @@
    "status": "ok",
    "heure": "10:34",
    "par": "Claude (toucher simulé)"
+  },
+  "4-3": {
+   "status": "ko",
+   "heure": "10:06",
+   "par": "l'utilisateur, dehors ; relevé par Claude (console)"
   },
   "5-1": {
    "status": "ok",

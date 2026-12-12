@@ -1,6 +1,6 @@
 {
- "asOf": "7 décembre 2026, 07 h 45",
- "head": "main a3835abd",
+ "asOf": "12 décembre 2026, 10 h 55",
+ "head": "main b0fe80b0",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -327,7 +327,7 @@
   [
    384,
    "Memshare du modem en appât passif (PR, ADR 0096)",
-   "désactivé par défaut ; 5 Mio décidés (ADR 0098), à faire avec le cellulaire (#123, S2)"
+   "mode give (les 5 Mio, ADR 0098) en cours d'écriture ; essai avec toi ensuite (#123, S2)"
   ],
   [
    378,
@@ -342,7 +342,7 @@
   [
    232,
    "Modèle de gain de la caméra",
-   "branche drivers/camera-gain-model poussée sans PR, pas essayée"
+   "branche drivers/camera-gain-model poussée sans PR, pas essayée ; en plein jour le 12, caméra avant à exposition et gain maximaux pour une image sombre (recette 1.5)"
   ],
   [
    380,
@@ -416,16 +416,20 @@
    "Les points encore à faire, listés ci-dessus."
   ],
   [
+   "L'essai de la radio",
+   "L'image qui donne au modem ses 5 Mio (ADR 0098) est en préparation : un redémarrage avec toi, puis le GPS (4.3), le CDSP (2.2) et l'extinction (5.3)."
+  ],
+  [
    "Le son, à l'oreille",
-   "Une lecture avec la garde du vote (#208) ; record 3s en mode niveaux seulement ; casque branché puis débranché, headset_bias = on (#207) ; volume, carillon et voyant du micro (#146)."
+   "Fait le 12 : bip à chaque touche de volume, curseur, muet (2.1), 9 votes du macro accordés sur 9 (#208) ; micro en niveaux : voyant vu, mais la voix ne monte que de 2,5 dB au-dessus du silence (2.3, #206). Restent le casque branché puis débranché (#207) et le carillon (#146)."
   ],
   [
    "Un vrai débranchement du câble",
    "Wi-Fi associé, écran allumé, une minute débranché (README)."
   ],
   [
-   "GPS dehors, puis XTRA",
-   "5 à 10 min dehors ou à une fenêtre ouverte (recette 4.3)."
+   "GPS dehors, après la radio",
+   "Essayé dehors le 12 : aucun satellite entendu en 9 min, la radio du modem étant hors ligne ; à refaire une fois la radio en ligne (memshare, #123), puis avec XTRA."
   ],
   [
    "#166 sur le PC",
