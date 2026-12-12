@@ -127,9 +127,9 @@
    "par": "Claude (toucher simulé)"
   },
   "1-6f": {
-   "status": "ko",
-   "heure": "09:02",
-   "par": "Claude (toucher simulé)"
+   "status": "ok",
+   "heure": "11:00",
+   "par": "l'utilisateur ; relevé par Claude (console)"
   },
   "1-6g": {
    "status": "ok",

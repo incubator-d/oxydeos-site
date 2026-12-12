@@ -19,8 +19,8 @@
      "h": 8,
      "user": true,
      "risque": "faible",
-     "issues": [],
-     "fait": 0.0
+     "fait": 0.62,
+     "issues": []
     },
     {
      "ref": "décisions",
@@ -28,8 +28,8 @@
      "h": 1,
      "user": true,
      "risque": "faible",
-     "issues": [],
-     "fait": 0.0
+     "fait": 1.0,
+     "issues": []
     },
     {
      "ref": "#208 #209",
@@ -98,7 +98,7 @@
    ],
    "h": 50,
    "h_user": 47,
-   "h_faites": 3.0
+   "h_faites": 9.0
   },
   {
    "id": "S2",
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 3.0
+ "total_faites_h": 9.0
 }

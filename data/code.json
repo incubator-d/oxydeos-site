@@ -1,13 +1,13 @@
 {
- "ref": "b0fe80b0",
+ "ref": "2acda554",
  "date": "2026-12-12",
  "lignes": {
   "rust": 392334,
   "assembleur": 1021,
-  "python": 4041,
+  "python": 4059,
   "c": 118
  },
- "part_rust": 0.987,
+ "part_rust": 0.9869,
  "tests": 3319,
  "unsafe_noyau": 202,
  "adr": 101,

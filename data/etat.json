@@ -1,6 +1,6 @@
 {
  "asOf": "12 décembre 2026, 10 h 55",
- "head": "main b0fe80b0",
+ "head": "main 2acda554",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -289,12 +289,12 @@
   "pc": 9
  },
  "adr": {
-  "n": 100,
+  "n": 101,
   "v": 45,
   "p": 31,
   "q": 9,
   "c": 3,
-  "a": 2,
+  "a": 3,
   "r": 6,
   "x": 3
  },
