@@ -129,14 +129,14 @@
      "issues": [
       {
        "n": 60,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 172,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.0
+     "fait": 1.0
     },
     {
      "ref": "#304 #84",
@@ -147,14 +147,14 @@
      "issues": [
       {
        "n": 304,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 84,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.0
+     "fait": 1.0
     },
     {
      "ref": "#301",
@@ -165,15 +165,15 @@
      "issues": [
       {
        "n": 301,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.0
+     "fait": 1.0
     }
    ],
    "h": 76,
    "h_user": 56,
-   "h_faites": 0.0
+   "h_faites": 36.0
   },
   {
    "id": "S3",
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 9.0
+ "total_faites_h": 45.0
 }

@@ -1,6 +1,6 @@
 {
- "asOf": "12 décembre 2026, 10 h 55",
- "head": "main 2acda554",
+ "asOf": "12 décembre 2026, 17 h 50",
+ "head": "main da211a30",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -37,6 +37,12 @@
    "17,1 s après le noyau",
    "–",
    "n"
+  ],
+  [
+   "Wi-Fi, débit (réception / émission)",
+   "62 / 46 Mbit/s par défaut, 135 / 221 avec 1 Mio de tampons",
+   "668 / 620 Mbit/s",
+   "a"
   ],
   [
    "Bluetooth, patch du micrologiciel",
@@ -80,7 +86,13 @@
    "Modem et Wi-Fi",
    0.5,
    "tel",
-   "Wi-Fi tenu 2 h ; coupé, son micrologiciel passe en mode OFF : 67,3 mA au lieu de 85 à 90 (ferme #387) ; WPS au second appui corrigé (#393). Double SIM et modem redémarré sur place (#353) ; radio hors ligne mesurée (ADR 0093), #229 et #231 fermées ; DIAG du modem en cours (#378). Un démarrage sur 18 : modem tombé deux fois, Wi-Fi jamais revenu (#402). Memshare de 5 Mio décidé, à faire avec le cellulaire (#123)."
+   "Radio du modem en ligne pour la première fois (ADR 0104, #409) : l'item SMEM 134 de Google publié par le noyau avant le départ du modem, puis « en ligne » demandé comme Android ; vérifié sur le téléphone sans SIM : GSM, UMTS, LTE, 21 bandes, réseau voisin vu ; en ligne par défaut, mode avion en basse consommation (#410). Memshare de 5 Mio fait (ADR 0098), pas nécessaire à la radio. Restent la SIM, le PIN, les appels, les SMS et les données (#123, avec toi). Wi-Fi : 62/46 Mbit/s par défaut au lieu de 39/23, 135/221 avec de grands tampons (#406, ferme #301 ; Android ≈ 650, #411) ; réseau rejoint à 35 s au lieu de 76 ; « Aucun réseau enregistré à portée » au lieu de « Recherche… » sans fin."
+  ],
+  [
+   "Localisation (GNSS)",
+   0.75,
+   "tel",
+   "Le GNSS entend enfin des satellites (radio en ligne, #409) ; XTRA réparé et en option (#410, ferme #60 et #172) : à l'intérieur, modem froid, premier point en 240 s avec XTRA, jusqu'à 36 satellites listés et 22 suivis ; Cartes centrée après ton accord. Reste le point dehors, ciel dégagé (recette 4.3)."
   ],
   [
    "Énergie",
@@ -104,7 +116,7 @@
    "Bluetooth (ADR 0057)",
    0.5,
    "tel",
-   "Puce, BLE et patch vérifiés ; UART à 3,2 Mbauds sur le téléphone (#397) : patch chargé en 1,06 s au lieu de 19,9 ; le son dans un vrai casque reste à essayer avec toi (#304)."
+   "Appairage (code à six chiffres, lien chiffré et vérifié) et son A2DP SBC de bout en bout, vérifiés sur le téléphone avec le PC comme casque (#405, ferme #304 et #84) : 60 s reçues sans trou, 45 dB ; la puce appelait avec l'adresse d'usine commune à tous les Pixel 4a. Restent un vrai casque avec toi, le bouton « Écouter » (#408) et trois défauts du panneau (#407)."
   ],
   [
    "Caméra (ADR 0060)",
@@ -191,20 +203,20 @@
  ],
  "issues": {
   "oxyde-shell": [
-   41,
-   15
+   42,
+   16
   ],
   "oxyde-core": [
-   64,
-   23
+   67,
+   20
   ],
   "securite": [
    26,
    4
   ],
   "tout": [
-   136,
-   53
+   141,
+   54
   ]
  },
  "perf": [
@@ -236,7 +248,7 @@
   [
    301,
    "Wi-Fi : mesurer le débit, puis dépasser Android",
-   "ouverte"
+   "fermée"
   ],
   [
    302,
@@ -255,9 +267,9 @@
   ]
  ],
  "prs": {
-  "total": 213,
-  "merged": 198,
-  "open": 4,
+  "total": 217,
+  "merged": 203,
+  "open": 3,
   "closed": 11,
   "byHand": [
    341,
@@ -302,7 +314,7 @@
   [
    303,
    "Démarrage en moins de 13 s",
-   "Wi-Fi prêt à 17,1-17,6 s du noyau au lieu de 19,5 (#398) ; ≈ 8 s se passent dans le modem"
+   "Wi-Fi prêt à 17,1-17,6 s du noyau au lieu de 19,5 (#398) ; ≈ 8 s se passent dans le modem ; mesure et raccourcis en cours (agent UFS et démarrage)"
   ],
   [
    299,
@@ -315,24 +327,14 @@
    "première partie faite sur le PC et sous QEMU (#391, ADR 0099) ; tes six décisions sont inscrites dans l'ADR 0099 §8, la suite reste à écrire"
   ],
   [
-   400,
+   412,
    "Tests sous QEMU",
-   "sunfish près de sa limite de 180 s, tests de temps instables"
+   "sunfish à 153-173 s pour une limite de 180 s de silence : il échoue dès que la machine est chargée"
   ],
   [
    386,
    "Ce qui tient le CX au repos (PR)",
    "mesuré (#296) ; la piste ADSP proxy = release ne donne rien de net"
-  ],
-  [
-   384,
-   "Memshare du modem en appât passif (PR, ADR 0096)",
-   "mode give (les 5 Mio, ADR 0098) en cours d'écriture ; essai avec toi ensuite (#123, S2)"
-  ],
-  [
-   378,
-   "DIAG du modem (PR en cours)",
-   "le modem accepte la poignée de main mais n'envoie aucune donnée ; correction en cours"
   ],
   [
    358,
@@ -401,7 +403,7 @@
  "gestures": [
   [
    "Un vrai casque Bluetooth",
-   "3,2 Mbauds faits (#397) ; casque en mode appairage pour entendre le son (#304), avec toi."
+   "Appairage et son vérifiés avec le PC comme casque (#405) : ton casque en mode appairage, son lancé depuis la console en attendant le bouton « Écouter » (#408)."
   ],
   [
    "Extinction, étapes 3 et 4",
@@ -416,8 +418,8 @@
    "Les points encore à faire, listés ci-dessus."
   ],
   [
-   "L'essai de la radio",
-   "L'image qui donne au modem ses 5 Mio (ADR 0098) est en préparation : un redémarrage avec toi, puis le GPS (4.3), le CDSP (2.2) et l'extinction (5.3)."
+   "La SIM",
+   "La radio est en ligne sans SIM depuis le 12 (ADR 0104) : ta SIM pour le PIN, l'enregistrement, un SMS, un appel et les données (#123), puis le CDSP (2.2) et l'extinction (5.3)."
   ],
   [
    "Le son, à l'oreille",
@@ -428,8 +430,8 @@
    "Wi-Fi associé, écran allumé, une minute débranché (README)."
   ],
   [
-   "GPS dehors, après la radio",
-   "Essayé dehors le 12 : aucun satellite entendu en 9 min, la radio du modem étant hors ligne ; à refaire une fois la radio en ligne (memshare, #123), puis avec XTRA."
+   "GPS dehors",
+   "La radio est en ligne et XTRA marche (à l'intérieur : premier point en 240 s) : le point dehors, ciel dégagé, sans puis avec XTRA (recette 4.3)."
   ],
   [
    "#166 sur le PC",
