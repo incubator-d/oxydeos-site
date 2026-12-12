@@ -183,6 +183,7 @@ footer p{max-width:none}
   <a href="#interface">L'interface</a>
   <a href="#android">Face à Android</a>
   <a href="#plan">Vers la 1.0</a>
+  <a href="#deux">La 2.0</a>
   <a href="#indicateurs">Indicateurs</a>
   <a href="tableau-de-bord.html">Tableau de bord</a>
 </nav>
@@ -347,7 +348,41 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band alt" id="indicateurs" aria-labelledby="h-ind">
+<section class="band alt" id="deux" aria-labelledby="h-deux">
+  <div class="w">
+    <h2 id="h-deux">Après la 1.0&nbsp;: un assistant local</h2>
+    <p class="lede">Pour la 2.0, repenser l'usage du téléphone&nbsp;: dire ou écrire ce qu'on veut («&nbsp;est-ce que j'ai des mails&nbsp;?&nbsp;», «&nbsp;réponds-lui que j'arrive à 18&nbsp;h&nbsp;», «&nbsp;l'itinéraire vers la gare&nbsp;») au lieu d'ouvrir des applications et de passer de l'une à l'autre. Le modèle de langage tourne <strong>sur le téléphone, hors ligne</strong>&nbsp;: aucune demande, aucun mail, aucune position ne sort pour le faire tourner.</p>
+    <p>Rien n'est construit pendant la 1.0&nbsp;: la conception est écrite (ADR 0103) et le plan de la première étape est prêt.</p>
+    <div class="wkd">
+      <section><h3>Le principe</h3><ul>
+        <li>Modèle&nbsp;: <b>Luciole-1B-Instruct</b> (OpenLLM-France, Apache-2.0), entraîné à appeler des fonctions, environ 1&nbsp;Go une fois compressé.</li>
+        <li>Un <b>moteur d'inférence écrit par le projet, en Rust</b>, au plus près du processeur (NEON) puis du GPU&nbsp;: ni llama.cpp ni bibliothèque en C.</li>
+        <li>Les applications déclarent des <b>actions</b>&nbsp;; le modèle choisit, une grammaire l'empêche d'en inventer une, le shell exécute.</li>
+        <li>Le modèle ne détient <b>aucun droit</b>&nbsp;; tout ce qui a une conséquence (envoyer, appeler, supprimer) attend un toucher sur l'action telle qu'elle sera faite.</li>
+        <li>Objectif&nbsp;: une réponse en <b>2 à 3 secondes</b>, mail à lire compris.</li>
+      </ul></section>
+      <section><h3>1 · Le moteur</h3><span class="small">plan écrit</span><ul>
+        <li>Notre format des poids, le tokenizer, la passe avant, vérifiés contre la référence du modèle.</li>
+        <li>Noyaux NEON (<code>sdot</code>), threads épinglés aux gros cœurs.</li>
+        <li>Mesures sur le téléphone face à llama.cpp, pris comme étalon seulement.</li>
+      </ul></section>
+      <section><h3>2 · Les actions</h3><ul>
+        <li>Actions déclarées par les applications, génération contrainte par une grammaire.</li>
+        <li>Pour commencer&nbsp;: lister, lire et répondre aux mails&nbsp;; un itinéraire dans Cartes.</li>
+      </ul></section>
+      <section><h3>3 · La lecture sur le GPU</h3><ul>
+        <li>Shaders de calcul sur l'Adreno 618, que le projet conduit déjà sans Mesa sur le téléphone.</li>
+        <li>C'est ce qui rend tenable l'objectif des 2 à 3 secondes.</li>
+      </ul></section>
+      <section><h3>4 · La conversation</h3><ul>
+        <li>Dans Oxyde Shell&nbsp;: on l'ouvre d'un geste, on écrit, le téléphone répond par du texte et des cartes.</li>
+        <li>À l'écrit d'abord&nbsp;; la voix (reconnaissance et synthèse, hors ligne aussi) ensuite.</li>
+      </ul></section>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="indicateurs" aria-labelledby="h-ind">
   <div class="w">
     <h2 id="h-ind">Indicateurs&nbsp;: le rythme passé suffit, de peu</h2>
     <p class="lede" id="i-lede">Le temps passé est estimé d'après les commits ; la vélocité vient des pull requests et des issues du dépôt.</p>
@@ -380,7 +415,7 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band" id="detail" aria-labelledby="h-detail">
+<section class="band alt" id="detail" aria-labelledby="h-detail">
   <div class="w cta">
     <div>
       <h2 id="h-detail">Tout le détail, dans le tableau de bord</h2>

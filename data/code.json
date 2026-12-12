@@ -1,6 +1,6 @@
 {
- "ref": "b9b275a5",
- "date": "2026-12-07",
+ "ref": "a3835abd",
+ "date": "2026-12-12",
  "lignes": {
   "rust": 392334,
   "assembleur": 1021,
@@ -10,7 +10,7 @@
  "part_rust": 0.987,
  "tests": 3319,
  "unsafe_noyau": 202,
- "adr": 100,
+ "adr": 101,
  "pr": {
   "total": 213,
   "fusionnees": 198,
