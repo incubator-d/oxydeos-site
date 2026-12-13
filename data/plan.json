@@ -373,19 +373,19 @@
      "issues": [
       {
        "n": 313,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 314,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.0
+     "fait": 1.0
     }
    ],
    "h": 78,
    "h_user": 10,
-   "h_faites": 0.0
+   "h_faites": 12.0
   },
   {
    "id": "S5",
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 55.0
+ "total_faites_h": 67.0
 }

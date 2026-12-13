@@ -1,30 +1,30 @@
 {
- "ref": "bae542d8",
+ "ref": "844a84ab",
  "date": "2026-12-13",
  "lignes": {
-  "rust": 398758,
+  "rust": 399143,
   "assembleur": 1192,
   "python": 4063,
   "c": 118
  },
  "part_rust": 0.9867,
- "tests": 3378,
+ "tests": 3383,
  "unsafe_noyau": 208,
  "adr": 103,
  "pr": {
-  "total": 219,
-  "fusionnees": 205,
-  "ouvertes": 3,
+  "total": 222,
+  "fusionnees": 206,
+  "ouvertes": 5,
   "fermees_sans_fusion": 11
  },
  "issues": {
-  "fermees": 143,
-  "ouvertes": 53
+  "fermees": 145,
+  "ouvertes": 54
  },
  "labels": {
   "oxyde-shell": [
-   43,
-   15
+   45,
+   13
   ],
   "oxyde-core": [
    69,
@@ -32,7 +32,7 @@
   ],
   "securite": [
    26,
-   4
+   5
   ]
  }
 }
