@@ -1,6 +1,6 @@
 {
- "asOf": "12 décembre 2026, 17 h 50",
- "head": "main da211a30",
+ "asOf": "13 décembre 2026, 13 h 10",
+ "head": "main 503f6025",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -132,9 +132,9 @@
   ],
   [
    "GPU (ADR 0017, 0062, 0063)",
-   0.5,
+   0.75,
    "tel",
-   "Rendu du shell et endurance de 2 h sur le téléphone ; horloges du GPU en veille (#399, ADR 0101) : 113,8 mA écran allumé au lieu de 116,3 ; corrections de la revue de sécurité sur kernel/gpu-revoked-imports, pas encore construites ; pas encore le défaut (#122)."
+   "Le shell compose par le GPU par défaut depuis le 13 (#122, ADR 0084) : 12 h 25 d'endurance de nuit sur le téléphone sans faute, relance ni image par le CPU ; imports révoqués retirés des tables du GPU (#107, ADR 0062) ; repli sur le CPU mesuré. Reste le rendu accéléré des applications."
   ],
   [
    "Vibreur et lampe (ADR 0053)",
@@ -203,20 +203,20 @@
  ],
  "issues": {
   "oxyde-shell": [
-   42,
-   16
+   43,
+   15
   ],
   "oxyde-core": [
-   67,
-   20
+   69,
+   18
   ],
   "securite": [
    26,
    4
   ],
   "tout": [
-   141,
-   54
+   143,
+   53
   ]
  },
  "perf": [
@@ -267,9 +267,9 @@
   ]
  ],
  "prs": {
-  "total": 217,
-  "merged": 203,
-  "open": 3,
+  "total": 219,
+  "merged": 204,
+  "open": 4,
   "closed": 11,
   "byHand": [
    341,
@@ -401,6 +401,10 @@
   ]
  ],
  "gestures": [
+  [
+   "Le Wi-Fi de la maison",
+   "Le réseau de la maison n'est plus dans ceux du téléphone (le WPS du 12 a été pressé sur une autre box) : un WPS sur la bonne box ou son mot de passe dans Réglages. Le téléphone reste joignable par USB en attendant."
+  ],
   [
    "Un vrai casque Bluetooth",
    "Appairage et son vérifiés avec le PC comme casque (#405) : ton casque en mode appairage, son lancé depuis la console en attendant le bouton « Écouter » (#408)."
