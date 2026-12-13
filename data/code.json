@@ -1,20 +1,20 @@
 {
- "ref": "503f6025",
+ "ref": "bae542d8",
  "date": "2026-12-13",
  "lignes": {
-  "rust": 396884,
-  "assembleur": 1021,
+  "rust": 398758,
+  "assembleur": 1192,
   "python": 4063,
   "c": 118
  },
- "part_rust": 0.9871,
- "tests": 3362,
- "unsafe_noyau": 203,
+ "part_rust": 0.9867,
+ "tests": 3378,
+ "unsafe_noyau": 208,
  "adr": 103,
  "pr": {
   "total": 219,
-  "fusionnees": 204,
-  "ouvertes": 4,
+  "fusionnees": 205,
+  "ouvertes": 3,
   "fermees_sans_fusion": 11
  },
  "issues": {

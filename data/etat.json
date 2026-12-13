@@ -1,6 +1,6 @@
 {
- "asOf": "13 décembre 2026, 13 h 10",
- "head": "main 503f6025",
+ "asOf": "13 décembre 2026, 14 h 10",
+ "head": "main bae542d8",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -12,6 +12,12 @@
    "UFS, lecture aléatoire 4 Kio",
    "102 à 105 Mo/s (149,5 dans le premier Gio)",
    "163 Mo/s",
+   "a"
+  ],
+  [
+   "UFS, écriture séquentielle",
+   "48 Mo/s (1,4 avant le 13 ; 94 sans la barrière de durabilité)",
+   "247 Mo/s",
    "a"
   ],
   [
@@ -66,9 +72,9 @@
   ],
   [
    "Stockage UFS",
-   0.5,
+   0.6,
    "tel",
-   "Lecture, écriture, A/B et GPT vérifiés sur le téléphone ; 16 commandes en vol et lecture anticipée (ADR 0102) : 533 à 560 Mo/s en séquentiel (Android 502), 102 à 105 Mo/s en aléatoire 4 Kio (Android 163, #299 ouverte) ; écriture à mesurer (#300), cache ext2 (#380)."
+   "Lecture, écriture, A/B et GPT vérifiés sur le téléphone ; 533 à 560 Mo/s en séquentiel (Android 502), aléatoire 4 Kio 145,5 Mo/s dans le premier Gio (Android 163, #299) ; depuis le 13, écritures ext2 groupées et ordonnées avec barrière de durabilité (#300, ADR 0026) : 48 Mo/s en séquentiel au lieu de 1,4, 1 982 écritures aléatoires par seconde au lieu de 382, intégrité vérifiée après redémarrage ; SHA-256 du système par les instructions du processeur ; cache ext2 (#380)."
   ],
   [
    "Tactile et boutons",
@@ -268,8 +274,8 @@
  ],
  "prs": {
   "total": 219,
-  "merged": 204,
-  "open": 4,
+  "merged": 205,
+  "open": 3,
   "closed": 11,
   "byHand": [
    341,
@@ -312,14 +318,19 @@
  },
  "waitPhone": [
   [
+   300,
+   "UFS en écriture",
+   "48 Mo/s en séquentiel avec la barrière (Android 247) : un vidage du cache de l'UFS coûte 2,5 ms par morceau de 256 Kio ; pistes : un vidage par Mio, pointeurs en FUA"
+  ],
+  [
    303,
    "Démarrage en moins de 13 s",
-   "Wi-Fi prêt à 17,1-17,6 s du noyau au lieu de 19,5 (#398) ; ≈ 8 s se passent dans le modem ; mesure et raccourcis en cours (agent UFS et démarrage)"
+   "Wi-Fi rejoint à +23,5-24,2 s du noyau : ≈ 8 s dans le domaine WLAN du modem, 7,9 s de balayage, association et DHCP ; pistes dans l'ADR 0100"
   ],
   [
    299,
    "UFS en aléatoire",
-   "séquentiel au-delà d'Android (533 à 560 Mo/s) ; aléatoire 4 Kio 102 à 105 Mo/s contre 163"
+   "séquentiel au-delà d'Android (533 à 560 Mo/s) ; aléatoire 4 Kio 145,5 Mo/s dans le premier Gio contre 163 ; SHA-256 par le processeur fusionné le 13"
   ],
   [
    312,
