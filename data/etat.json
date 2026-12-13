@@ -1,6 +1,6 @@
 {
- "asOf": "13 décembre 2026, 18 h 15",
- "head": "main 844a84ab",
+ "asOf": "13 décembre 2026, 21 h 10",
+ "head": "main 9bc6b935",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -209,8 +209,8 @@
  ],
  "issues": {
   "oxyde-shell": [
-   45,
-   13
+   46,
+   12
   ],
   "oxyde-core": [
    69,
@@ -221,8 +221,8 @@
    5
   ],
   "tout": [
-   145,
-   54
+   148,
+   52
   ]
  },
  "perf": [
@@ -273,8 +273,8 @@
   ]
  ],
  "prs": {
-  "total": 222,
-  "merged": 206,
+  "total": 224,
+  "merged": 208,
   "open": 5,
   "closed": 11,
   "byHand": [
@@ -336,11 +336,6 @@
    312,
    "Mises à jour par Internet, suite",
    "première partie faite sur le PC et sous QEMU (#391, ADR 0099) ; tes six décisions sont inscrites dans l'ADR 0099 §8, la suite reste à écrire"
-  ],
-  [
-   412,
-   "Tests sous QEMU",
-   "sunfish à 153-173 s pour une limite de 180 s de silence : il échoue dès que la machine est chargée"
   ],
   [
    386,
@@ -415,6 +410,18 @@
   [
    "Le Wi-Fi de la maison",
    "Le réseau de la maison n'est plus dans ceux du téléphone (le WPS du 12 a été pressé sur une autre box) : un WPS sur la bonne box ou son mot de passe dans Réglages. Le téléphone reste joignable par USB en attendant."
+  ],
+  [
+   "PC et téléphone sur le même réseau",
+   "Une fois le Wi-Fi de la maison redonné : se joignent-ils (#404) ?"
+  ],
+  [
+   "Navigation : « Refuser » et Power",
+   "« Refuser » d'une vraie demande d'autorisation, et le réveil de veille profonde par le vrai bouton Power (#98)."
+  ],
+  [
+   "La caméra au jour (3 min)",
+   "Une minute écran vers une fenêtre (caméra avant), une minute dos à la fenêtre (caméra arrière) : moyennes et histogrammes seulement (PR #423, recette 1.5)."
   ],
   [
    "Un vrai casque Bluetooth",

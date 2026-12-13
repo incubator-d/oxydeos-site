@@ -285,14 +285,14 @@
      "issues": [
       {
        "n": 52,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 98,
        "etat": "ouverte"
       }
      ],
-     "fait": 0.0
+     "fait": 0.5
     },
     {
      "ref": "#309 #270 #302",
@@ -385,7 +385,7 @@
    ],
    "h": 78,
    "h_user": 10,
-   "h_faites": 12.0
+   "h_faites": 18.0
   },
   {
    "id": "S5",
@@ -411,14 +411,14 @@
      "issues": [
       {
        "n": 400,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 380,
        "etat": "ouverte"
       }
      ],
-     "fait": 0.0
+     "fait": 0.5
     },
     {
      "ref": "public",
@@ -441,7 +441,7 @@
    ],
    "h": 44,
    "h_user": 38,
-   "h_faites": 0.0
+   "h_faites": 3.0
   }
  ],
  "hors_perimetre": [
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 67.0
+ "total_faites_h": 76.0
 }
