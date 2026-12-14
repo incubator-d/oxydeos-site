@@ -194,18 +194,18 @@
       },
       {
        "n": 94,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 92,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 232,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.0
+     "fait": 0.75
     },
     {
      "ref": "#122 #107",
@@ -268,7 +268,7 @@
    ],
    "h": 66,
    "h_user": 0,
-   "h_faites": 10.0
+   "h_faites": 32.5
   },
   {
    "id": "S4",
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 76.0
+ "total_faites_h": 98.5
 }
