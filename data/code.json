@@ -1,25 +1,25 @@
 {
- "ref": "c0a3bff5",
+ "ref": "66129032",
  "date": "2026-12-14",
  "lignes": {
-  "rust": 414785,
+  "rust": 414947,
   "assembleur": 1192,
   "python": 4063,
   "c": 118
  },
  "part_rust": 0.9872,
- "tests": 3556,
+ "tests": 3558,
  "unsafe_noyau": 211,
  "adr": 106,
  "pr": {
-  "total": 233,
-  "fusionnees": 214,
-  "ouvertes": 5,
+  "total": 236,
+  "fusionnees": 216,
+  "ouvertes": 6,
   "fermees_sans_fusion": 14
  },
  "issues": {
   "fermees": 161,
-  "ouvertes": 48
+  "ouvertes": 51
  },
  "labels": {
   "oxyde-shell": [
@@ -32,7 +32,7 @@
   ],
   "securite": [
    26,
-   6
+   8
   ]
  }
 }
