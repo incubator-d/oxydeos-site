@@ -1,6 +1,6 @@
 {
- "asOf": "14 décembre 2026, 2 h",
- "head": "main 5a2b0399",
+ "asOf": "14 décembre 2026, 4 h 40",
+ "head": "main f5fd6ac2",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -209,8 +209,8 @@
  ],
  "issues": {
   "oxyde-shell": [
-   48,
-   10
+   49,
+   9
   ],
   "oxyde-core": [
    70,
@@ -221,8 +221,8 @@
    5
   ],
   "tout": [
-   151,
-   50
+   152,
+   49
   ]
  },
  "perf": [
@@ -259,7 +259,7 @@
   [
    302,
    "Navigateur : 60 images par seconde (27 ms aujourd'hui)",
-   "ouverte"
+   "fermée"
   ],
   [
    303,
@@ -273,8 +273,8 @@
   ]
  ],
  "prs": {
-  "total": 226,
-  "merged": 209,
+  "total": 227,
+  "merged": 210,
   "open": 6,
   "closed": 11,
   "byHand": [
