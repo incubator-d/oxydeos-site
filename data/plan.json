@@ -289,10 +289,10 @@
       },
       {
        "n": 98,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.5
+     "fait": 1.0
     },
     {
      "ref": "#309 #270 #302",
@@ -329,15 +329,15 @@
       },
       {
        "n": 211,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 246,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 119,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 95,
@@ -348,7 +348,7 @@
        "etat": "ouverte"
       }
      ],
-     "fait": 0.17
+     "fait": 0.67
     },
     {
      "ref": "#312",
@@ -385,7 +385,7 @@
    ],
    "h": 78,
    "h_user": 10,
-   "h_faites": 29.3
+   "h_faites": 45.3
   },
   {
    "id": "S5",
@@ -415,10 +415,10 @@
       },
       {
        "n": 380,
-       "etat": "ouverte"
+       "etat": "fermée"
       }
      ],
-     "fait": 0.5
+     "fait": 1.0
     },
     {
      "ref": "public",
@@ -441,7 +441,7 @@
    ],
    "h": 44,
    "h_user": 38,
-   "h_faites": 3.0
+   "h_faites": 6.0
   }
  ],
  "hors_perimetre": [
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 115.8
+ "total_faites_h": 134.8
 }

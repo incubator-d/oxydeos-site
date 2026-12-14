@@ -1,6 +1,6 @@
 {
- "asOf": "14 décembre 2026, 13 h 50",
- "head": "main f3055ac7",
+ "asOf": "14 décembre 2026, 16 h 45",
+ "head": "main c0a3bff5",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -209,8 +209,8 @@
  ],
  "issues": {
   "oxyde-shell": [
-   49,
-   9
+   52,
+   6
   ],
   "oxyde-core": [
    73,
@@ -221,8 +221,8 @@
    6
   ],
   "tout": [
-   155,
-   52
+   161,
+   48
   ]
  },
  "perf": [
@@ -273,9 +273,9 @@
   ]
  ],
  "prs": {
-  "total": 230,
-  "merged": 213,
-  "open": 3,
+  "total": 233,
+  "merged": 214,
+  "open": 5,
   "closed": 14,
   "byHand": [
    341,
