@@ -1,6 +1,6 @@
 {
- "asOf": "14 décembre 2026, 9 h",
- "head": "main fc096fb6",
+ "asOf": "14 décembre 2026, 11 h 30",
+ "head": "main e2d5b34e",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -213,15 +213,15 @@
    9
   ],
   "oxyde-core": [
-   71,
-   17
+   72,
+   16
   ],
   "securite": [
    26,
    6
   ],
   "tout": [
-   153,
+   154,
    52
   ]
  },
@@ -229,7 +229,7 @@
   [
    296,
    "Repos écran éteint sous Android (≈ 55 mA) : 67,3 mA Wi-Fi coupé, 68 à 71 mA associé ; pistes #388 et ADSP proxy = release sans gain",
-   "ouverte"
+   "fermée"
   ],
   [
    297,
@@ -274,9 +274,9 @@
  ],
  "prs": {
   "total": 230,
-  "merged": 211,
-  "open": 8,
-  "closed": 11,
+  "merged": 212,
+  "open": 6,
+  "closed": 12,
   "byHand": [
    341,
    342,

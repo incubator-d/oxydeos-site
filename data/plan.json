@@ -256,19 +256,19 @@
      "issues": [
       {
        "n": 296,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 298,
        "etat": "ouverte"
       }
      ],
-     "fait": 0.0
+     "fait": 0.5
     }
    ],
    "h": 66,
    "h_user": 0,
-   "h_faites": 32.5
+   "h_faites": 38.5
   },
   {
    "id": "S4",
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 106.4
+ "total_faites_h": 112.4
 }
