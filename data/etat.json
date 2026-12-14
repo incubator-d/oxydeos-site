@@ -1,6 +1,6 @@
 {
- "asOf": "14 décembre 2026, 12 h 45",
- "head": "main 2894756f",
+ "asOf": "14 décembre 2026, 13 h 50",
+ "head": "main f3055ac7",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -213,16 +213,16 @@
    9
   ],
   "oxyde-core": [
-   72,
-   16
+   73,
+   15
   ],
   "securite": [
    26,
    6
   ],
   "tout": [
-   154,
-   53
+   155,
+   52
   ]
  },
  "perf": [

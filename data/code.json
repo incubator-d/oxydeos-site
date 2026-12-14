@@ -1,5 +1,5 @@
 {
- "ref": "2894756f",
+ "ref": "f3055ac7",
  "date": "2026-12-14",
  "lignes": {
   "rust": 413763,
@@ -18,8 +18,8 @@
   "fermees_sans_fusion": 14
  },
  "issues": {
-  "fermees": 154,
-  "ouvertes": 53
+  "fermees": 155,
+  "ouvertes": 52
  },
  "labels": {
   "oxyde-shell": [
@@ -27,8 +27,8 @@
    9
   ],
   "oxyde-core": [
-   72,
-   16
+   73,
+   15
   ],
   "securite": [
    26,

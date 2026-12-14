@@ -341,14 +341,14 @@
       },
       {
        "n": 95,
-       "etat": "ouverte"
+       "etat": "fermée"
       },
       {
        "n": 96,
        "etat": "ouverte"
       }
      ],
-     "fait": 0.0
+     "fait": 0.17
     },
     {
      "ref": "#312",
@@ -385,7 +385,7 @@
    ],
    "h": 78,
    "h_user": 10,
-   "h_faites": 25.9
+   "h_faites": 29.3
   },
   {
    "id": "S5",
@@ -496,5 +496,5 @@
  ],
  "total_h": 314,
  "total_user_h": 151,
- "total_faites_h": 112.4
+ "total_faites_h": 115.8
 }
