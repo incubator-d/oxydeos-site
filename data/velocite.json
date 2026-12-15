@@ -1,5 +1,5 @@
 {
- "ref": "eb64d56a",
+ "ref": "ce48ee40",
  "semaines": [
   {
    "semaine": "2026-10-26",
@@ -52,10 +52,10 @@
   },
   {
    "semaine": "2026-12-14",
-   "pr_fusionnees": 33,
-   "issues_ouvertes": 24,
+   "pr_fusionnees": 40,
+   "issues_ouvertes": 25,
    "issues_fermees": 29,
-   "reste": 48
+   "reste": 49
   }
  ]
 }
