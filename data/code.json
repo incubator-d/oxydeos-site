@@ -1,21 +1,21 @@
 {
- "ref": "ce48ee40",
- "date": "2026-12-15",
+ "ref": "d602ce05",
+ "date": "2026-12-16",
  "lignes": {
-  "rust": 630173,
+  "rust": 625283,
   "assembleur": 1196,
   "python": 4114,
   "c": 118
  },
- "part_rust": 0.9915,
- "tests": 4885,
+ "part_rust": 0.9914,
+ "tests": 4836,
  "unsafe_noyau": 213,
  "adr": 109,
  "pr": {
-  "total": 290,
-  "fusionnees": 248,
-  "ouvertes": 23,
-  "fermees_sans_fusion": 19
+  "total": 292,
+  "fusionnees": 254,
+  "ouvertes": 18,
+  "fermees_sans_fusion": 20
  },
  "issues": {
   "fermees": 177,
