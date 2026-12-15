@@ -3,7 +3,7 @@
  "heures": 391.5,
  "sessions": 61,
  "jours": 37,
- "commits": 2070,
+ "commits": 2073,
  "par_mois": [
   {
    "mois": "2026-10",
@@ -61,5 +61,5 @@
  "rythme_semaine": 58.3,
  "jours_ecoules": 47,
  "methode": "commits de la branche par date d'auteur ; moins de 2 h entre deux commits = travail continu ; 30 min de plus par session ; borne basse, le travail des agents en parallèle n'est pas compté deux fois",
- "ref": "31751170"
+ "ref": "be2c29d7"
 }
