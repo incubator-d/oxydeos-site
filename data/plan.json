@@ -381,10 +381,122 @@
       }
      ],
      "fait": 1.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 1 : crate no_std oxyde-pile : fenêtre, loupe, pouce, défilement, dégradé et encre, ordre",
+     "h": 6,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 2 : la pile dans le shell au processeur, derrière un réglage du shell ; barre Retour, Accueil, Pile",
+     "h": 14,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 3 : l'Accueil : tuile vivante, plein écran avec Système et toutes les applications",
+     "h": 10,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 4 : dernières images en mémoire, surface = secure",
+     "h": 5,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 5 : la pile sur le GPU, mesures sur le téléphone",
+     "h": 10,
+     "user": false,
+     "risque": "élevé",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 6 : oxyde:app 0.2.0 : set-summary, résumés des applications",
+     "h": 10,
+     "user": false,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 7 : Réglages › Pile : ordre et tuiles cachées",
+     "h": 4,
+     "user": false,
+     "risque": "faible",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
+    },
+    {
+     "ref": "#475",
+     "titre": "Pile de tuiles (ADR 0109), étape 8 : validation avec l'utilisateur, pile par défaut, retrait d'Orbit",
+     "h": 6,
+     "user": true,
+     "risque": "moyen",
+     "issues": [
+      {
+       "n": 475,
+       "etat": "ouverte"
+      }
+     ],
+     "fait": 0.0
     }
    ],
-   "h": 78,
-   "h_user": 10,
+   "h": 143,
+   "h_user": 16,
    "h_faites": 45.3
   },
   {
@@ -494,7 +606,7 @@
    ]
   }
  ],
- "total_h": 314,
- "total_user_h": 151,
+ "total_h": 379,
+ "total_user_h": 157,
  "total_faites_h": 134.8
 }

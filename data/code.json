@@ -1,5 +1,5 @@
 {
- "ref": "9beac3d4",
+ "ref": "62913d3c",
  "date": "2026-12-15",
  "lignes": {
   "rust": 420758,
@@ -10,21 +10,21 @@
  "part_rust": 0.9874,
  "tests": 3626,
  "unsafe_noyau": 211,
- "adr": 106,
+ "adr": 107,
  "pr": {
-  "total": 253,
-  "fusionnees": 226,
-  "ouvertes": 13,
+  "total": 257,
+  "fusionnees": 227,
+  "ouvertes": 16,
   "fermees_sans_fusion": 14
  },
  "issues": {
   "fermees": 170,
-  "ouvertes": 47
+  "ouvertes": 49
  },
  "labels": {
   "oxyde-shell": [
    53,
-   5
+   6
   ],
   "oxyde-core": [
    73,
