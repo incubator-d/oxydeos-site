@@ -1,6 +1,6 @@
 {
- "asOf": "15 décembre 2026, 14 h",
- "head": "main be2c29d7",
+ "asOf": "15 décembre 2026, 15 h",
+ "head": "main cf201172",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -217,12 +217,12 @@
    15
   ],
   "securite": [
-   27,
-   9
+   29,
+   7
   ],
   "tout": [
-   170,
-   49
+   176,
+   44
   ]
  },
  "perf": [
@@ -269,13 +269,13 @@
   [
    366,
    "Rendu partiel dans oxyde-ui (la couche de perf reprise sans Slint)",
-   "ouverte"
+   "fermée"
   ]
  ],
  "prs": {
-  "total": 258,
-  "merged": 228,
-  "open": 16,
+  "total": 261,
+  "merged": 237,
+  "open": 10,
   "closed": 14,
   "byHand": [
    341,
