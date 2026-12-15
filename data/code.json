@@ -1,24 +1,24 @@
 {
- "ref": "bb2daca3",
+ "ref": "9beac3d4",
  "date": "2026-12-15",
  "lignes": {
-  "rust": 419768,
+  "rust": 420758,
   "assembleur": 1192,
   "python": 4063,
   "c": 118
  },
  "part_rust": 0.9874,
- "tests": 3612,
+ "tests": 3626,
  "unsafe_noyau": 211,
  "adr": 106,
  "pr": {
-  "total": 243,
-  "fusionnees": 223,
-  "ouvertes": 6,
+  "total": 253,
+  "fusionnees": 226,
+  "ouvertes": 13,
   "fermees_sans_fusion": 14
  },
  "issues": {
-  "fermees": 166,
+  "fermees": 170,
   "ouvertes": 47
  },
  "labels": {
@@ -31,7 +31,7 @@
    15
   ],
   "securite": [
-   26,
+   27,
    9
   ]
  }
