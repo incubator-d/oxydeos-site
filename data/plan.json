@@ -393,7 +393,7 @@
     },
     {
      "ref": "ADR 0109, étape 2",
-     "titre": "Pile de tuiles (#475), étape 2 : la pile dans le shell au processeur, derrière un réglage du shell ; barre Retour, Accueil, Pile",
+     "titre": "Pile de tuiles (#475), étape 2 : la pile dans le shell au processeur, derrière un réglage du shell ; barre Retour, Accueil, Pile ; molette à inertie (décision du 2026-12-15)",
      "h": 14,
      "user": false,
      "risque": "moyen",
@@ -411,8 +411,8 @@
     },
     {
      "ref": "ADR 0109, étape 4",
-     "titre": "Pile de tuiles (#475), étape 4 : dernières images en mémoire, surface = secure",
-     "h": 5,
+     "titre": "Pile de tuiles (#475), étape 4 : la fiche (ouverture de la tuile en plein écran, en-tête en haut, fermeture en tirant vers le bas), à la place des dernières images (décision du 2026-12-15)",
+     "h": 6,
      "user": false,
      "risque": "faible",
      "issues": [],
@@ -455,7 +455,7 @@
      "fait": 0.0
     }
    ],
-   "h": 143,
+   "h": 144,
    "h_user": 16,
    "h_faites": 51.3
   },
@@ -566,7 +566,7 @@
    ]
   }
  ],
- "total_h": 379,
+ "total_h": 380,
  "total_user_h": 157,
  "total_faites_h": 140.8
 }

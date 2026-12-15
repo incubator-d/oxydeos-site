@@ -1,6 +1,6 @@
 {
- "asOf": "15 décembre 2026, 15 h",
- "head": "main cf201172",
+ "asOf": "15 décembre 2026, 20 h",
+ "head": "main eb64d56a",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -217,12 +217,12 @@
    15
   ],
   "securite": [
-   29,
-   7
+   30,
+   6
   ],
   "tout": [
-   176,
-   44
+   177,
+   48
   ]
  },
  "perf": [
@@ -273,10 +273,10 @@
   ]
  ],
  "prs": {
-  "total": 261,
-  "merged": 237,
-  "open": 10,
-  "closed": 14,
+  "total": 285,
+  "merged": 241,
+  "open": 27,
+  "closed": 17,
   "byHand": [
    341,
    342,
