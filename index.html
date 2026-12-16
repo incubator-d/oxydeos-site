@@ -180,8 +180,7 @@ footer p{max-width:none}
   <a class="brand" href="#haut">Oxyde<span>Os</span></a>
   <a href="#projet">Le projet</a>
   <a href="#marche">Ce qui marche</a>
-  <a href="#interface">L'interface</a>
-  <a href="#pile">La pile</a>
+  <a href="shell/">Oxyde Shell</a>
   <a href="#android">Face à Android</a>
   <a href="#plan">Vers la 1.0</a>
   <a href="#deux">La 2.0</a>
@@ -212,8 +211,8 @@ footer p{max-width:none}
     </div>
     <div class="stand">
       <div class="phone">
-        <img class="day" src="ecrans/1-accueil.jpg" width="540" height="1170" alt="Écran d'accueil d'OxydeOs au crépuscule : heure, montagnes, six raccourcis et la recherche.">
-        <img class="night" src="ecrans/1e-accueil-nuit.jpg" width="540" height="1170" alt="Écran d'accueil d'OxydeOs la nuit : ciel étoilé au-dessus des montagnes.">
+        <img class="day" src="ecrans/02-repos.jpg" width="540" height="1170" alt="Maquette d'Oxyde Shell : la pile de tuiles au repos, l'Accueil calé en haut avec l'heure, puis Agenda, Horloge, Messages et Mail posées les unes sur les autres.">
+        <img class="night" src="ecrans/01-verrou.jpg" width="540" height="1170" alt="Maquette d'Oxyde Shell : l'écran verrouillé, avec le logo, l'heure et les notifications groupées par application.">
       </div>
     </div>
   </div>
@@ -291,59 +290,12 @@ footer p{max-width:none}
 
 <section class="band" id="interface" aria-labelledby="h-interface">
   <div class="w">
-    <h2 id="h-interface">L'interface, telle qu'elle est</h2>
-    <p class="lede">Les écrans du système en novembre 2026, rendus par l'aperçu du projet (le même code de dessin que sur le téléphone) avec des données d'exemple. Le ciel de l'accueil suit la position réelle du soleil.</p>
+    <h2 id="h-interface">Oxyde Shell, l'interface qui vient</h2>
+    <p class="lede">Une pile de tuiles, du noir vers l'orange du logo&nbsp;: l'Accueil en haut, puis une tuile par application. Le pouce fait tourner la pile comme une molette&nbsp;; la tuile touchée s'ouvre en plein écran, dans sa couleur. Écrans de la maquette v0.6, travaillée en atelier le 16 décembre 2026, avec des données d'exemple&nbsp;: le téléphone affiche encore l'interface précédente.</p>
+    <p><a class="btn" href="shell/">La rubrique Oxyde Shell, en vidéo</a></p>
     <div class="chips" id="gal-chips" role="group" aria-label="Parcours"></div>
     <div class="gal" id="gal" tabindex="0" aria-label="Captures d'écran, défilement horizontal"></div>
     <div class="galnav"><button type="button" id="gal-prev" aria-label="Captures précédentes">‹</button><button type="button" id="gal-next" aria-label="Captures suivantes">›</button></div>
-  </div>
-</section>
-
-<section class="band alt" id="pile" aria-labelledby="h-pile">
-  <div class="w">
-    <h2 id="h-pile">L'interface qui vient&nbsp;: une pile de tuiles</h2>
-    <p class="lede">Décidée le 15 décembre 2026 (ADR 0109) et retravaillée le 16 en atelier sur maquette, elle remplace la navigation actuelle d'Oxyde Shell. L'écran est une pile&nbsp;: l'Accueil en haut, puis <strong>toutes les applications, une tuile chacune</strong>, du noir vers l'orange du logo. Le pouce fait tourner la pile comme une molette et la tuile sous le doigt grossit, comme sous une loupe. On lâche, la tuile se cale et montre son résumé et ses notifications&nbsp;; on la touche, elle s'ouvre en plein écran, dans sa couleur.</p>
-    <div class="gal" tabindex="0" aria-label="Maquette de la pile de tuiles, défilement horizontal">
-      <figure><div class="phone"><img src="pile/1-verrou.jpg" width="393" height="851" loading="lazy" alt="Maquette de l'écran verrouillé : le logo OxydeOs, l'heure, la date et trois notifications sans leur contenu (Agenda, Mail, Horloge)."></div><figcaption><b>Verrouillé</b><span>Le logo, l'heure et les notifications, sans leur contenu par défaut.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/2-repos.jpg" width="393" height="851" loading="lazy" alt="Maquette de la pile au repos : l'Accueil ouvert avec l'heure, puis Agenda, Mail et Horloge, qui ont des notifications, et les autres applications en bandes de plus en plus étroites, du noir vers l'orange."></div><figcaption><b>Au repos</b><span>Les tuiles qui ont une notification montent sous l'Accueil.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/3-loupe.jpg" width="393" height="851" loading="lazy" alt="Maquette de la loupe : sous le pouce, Mail et Horloge grossissent et montrent leur contenu, les autres tuiles restent des bandes."></div><figcaption><b>La loupe sous le pouce</b><span>La tuile sous le doigt grossit.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/4-mail.jpg" width="393" height="851" loading="lazy" alt="Maquette de la tuile Mail calée : « 2 non lus » et deux notifications, à glisser vers la droite pour les effacer."></div><figcaption><b>Une tuile calée</b><span>Son résumé et ses notifications&nbsp;; un glissé à droite efface.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/5-reglages.jpg" width="393" height="851" loading="lazy" alt="Maquette de la tuile Réglages calée en bas de la pile, orange : huit réglages rapides, du Wi-Fi à la Caféine."></div><figcaption><b>Réglages calée</b><span>Les réglages rapides, sans ouvrir l'application.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/6-fiche-mail.jpg" width="393" height="851" loading="lazy" alt="Maquette de Mail en plein écran sur le brun de sa tuile, avec en bas la barre du shell : Retour, Accueil, Pile."></div><figcaption><b>Plein écran</b><span>L'application prend la couleur de sa tuile.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/7-navigateur.jpg" width="393" height="851" loading="lazy" alt="Maquette du Navigateur : la page web garde son fond blanc ; seuls la barre d'adresse et un cadre prennent la couleur de la tuile."></div><figcaption><b>Navigateur</b><span>La page garde ses couleurs, le cadre prend celle de la tuile.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/8-accueil.jpg" width="393" height="851" loading="lazy" alt="Maquette de l'Accueil en plein écran : l'heure, des raccourcis, les notifications et les commandes rapides."></div><figcaption><b>Accueil</b><span>Notifications, commandes rapides et toutes les applications.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/9-reglages-pile.jpg" width="393" height="851" loading="lazy" alt="Maquette de Réglages › Pile sur fond orange : l'ordre (notifications d'abord, plus utilisées, mon ordre), sept couleurs et l'arc-en-ciel."></div><figcaption><b>Réglages › Pile</b><span>L'ordre et la couleur des tuiles, au choix.</span></figcaption></figure>
-      <figure><div class="phone"><img src="pile/10-arc-en-ciel.jpg" width="393" height="851" loading="lazy" alt="Maquette de la pile en arc-en-ciel : Agenda rouge, Mail orange, Horloge jaune calée, puis Cartes, Météo, Navigateur et Appareil photo du jaune au vert."></div><figcaption><b>Arc-en-ciel</b><span>Une couleur par tuile, toujours lisible.</span></figcaption></figure>
-    </div>
-    <p class="small">Maquette v0.3 du 16 décembre, contenu d'exemple&nbsp;: rien de tout cela n'est encore dans le shell. <a href="pile/prototype.html">Essayer la maquette</a>, au doigt sur un téléphone ou à la souris&nbsp;; les flèches haut et bas font tourner la pile.</p>
-    <div class="wkd">
-      <section><h3>Ce qui change</h3><ul>
-        <li>L'Accueil réunit l'heure, les notifications, les commandes rapides et <b>la liste de toutes les applications</b>, avec une recherche.</li>
-        <li>La barre du bas garde trois places&nbsp;: <b>Retour, Accueil, Pile</b>. Aucune application ne change de taille.</li>
-        <li>Une tuile calée montre <b>son résumé et ses notifications</b>&nbsp;; un glissé vers la droite efface une notification. La tuile Réglages offre les réglages rapides.</li>
-        <li>La pile défile <b>comme une molette</b>, avec de l'élan, et se cale sur la tuile la plus proche.</li>
-        <li>La tuile touchée s'ouvre en <b>fiche plein écran, dans sa couleur</b>&nbsp;; on la referme en tirant son en-tête vers le bas. Seul le Navigateur garde les couleurs de la page.</li>
-        <li>L'écran verrouillé montre le logo, l'heure et les notifications.</li>
-      </ul></section>
-      <section><h3>Sûr par construction</h3><ul>
-        <li>La pile est au shell&nbsp;: <b>aucun toucher n'atteint une application</b> tant qu'elle n'est pas en plein écran.</li>
-        <li>Résumés et notifications de la pile sont <b>dessinés par le shell</b>&nbsp;; une application ne dessine jamais hors de sa fiche, et les applications protégées (Authentificateur, Terminal) n'y montrent rien.</li>
-        <li><b>L'ordre appartient à l'utilisateur</b>&nbsp;: notifications d'abord, plus utilisées d'abord ou son propre ordre, dans Réglages › Pile. Une application ne choisit jamais sa place, et le compte des ouvertures ne quitte pas le téléphone.</li>
-        <li>L'écran verrouillé ne montre <b>ni expéditeur ni sujet</b>, sauf si l'utilisateur l'active dans Réglages.</li>
-        <li>Les couleurs gardent leur contraste (4,5:1, 7:1 en contraste élevé), quelle que soit la couleur choisie&nbsp;; les animations réduites sont suivies.</li>
-        <li>Aucun nouveau droit pour les applications.</li>
-      </ul></section>
-      <section><h3>Huit étapes</h3><span class="small" id="pile-sum">une à la fois, en semaine S4</span><ol class="small" id="pile-steps" style="padding-left:20px">
-        <li data-e="1">Le calcul de la pile, testé sur le PC (crate <code>oxyde-pile</code>)</li>
-        <li data-e="2">La pile dans le shell, la barre Retour, Accueil, Pile</li>
-        <li data-e="3">L'Accueil</li>
-        <li data-e="4">La fiche qui s'ouvre et se referme</li>
-        <li data-e="5">La pile sur le GPU, mesures sur le téléphone</li>
-        <li data-e="6">Les résumés des applications</li>
-        <li data-e="7">Réglages › Pile</li>
-        <li data-e="8">Validation sur le téléphone, puis la pile par défaut</li>
-      </ol></section>
-    </div>
   </div>
 </section>
 
@@ -557,10 +509,10 @@ function pile(p) {
   const fait = {};
   for (const s of p.semaines) for (const it of s.items) { const m = /^ADR 0109, étape (\d+)$/.exec(it.ref || ""); if (m) fait[m[1]] = it.fait || 0; }
   let n = 0;
-  for (const li of $("pile-steps").children) { const f = fait[li.dataset.e]; if (f === undefined) continue;
+  for (const li of ($("pile-steps") || {children: []}).children) { const f = fait[li.dataset.e]; if (f === undefined) continue;
     if (f >= 1) n++;
     if (f > 0) li.insertAdjacentHTML("beforeend", '<span class="meta"> · ' + (f >= 1 ? "faite" : "faite à " + fr(f * 100, 0) + " %") + "</span>"); }
-  $("pile-sum").textContent = maj(n === 1 ? "une étape faite sur huit" : nb(n) + " étapes faites sur huit") + ", une à la fois.";
+  if ($("pile-sum")) $("pile-sum").textContent = maj(n === 1 ? "une étape faite sur huit" : nb(n) + " étapes faites sur huit") + ", une à la fois.";
 }
 
 function plan(p) {

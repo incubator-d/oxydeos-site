@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxyde Shell · OxydeOs</title>
+<meta name="description" content="Oxyde Shell, l'interface d'OxydeOs qui vient : une pile de tuiles qui tourne comme une molette, des applications en plein écran dans la couleur de leur tuile. Maquette v0.6 du 16 décembre 2026, en vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@200;300;400;600&display=swap">
+<style>
+/* VOICE  un projet indépendant qui se présente : calme, précis, chiffres réels et unités du métier
+   IDEA   l'écran d'accueil d'OxydeOs lui-même : la chaîne de montagnes au crépuscule, la nuit en thème sombre
+   PICTURE le Pixel 4a debout sur la crête, son vrai écran d'accueil, puis des barres et colonnes en HTML
+   COLOUR noir du téléphone ou blanc, orange oxyde de l'interface, gris des cartes du shell
+   TYPE   Noto Sans, fine pour les titres comme l'horloge du téléphone, normale pour le texte
+   LAYOUT laptop : titre et chiffres à gauche, téléphone à droite sur la crête ; téléphone : titre, téléphone, chiffres */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#17120f,#f1ede9);--mute:light-dark(#5c544e,#a59d96);
+--line:light-dark(#e6e0da,#2b2b2e);--card:light-dark(#f6f3f0,#1c1c1f);--acc:light-dark(#b4460b,#f39047);
+--fill:#f07c2a;--soft:light-dark(#f7d9c3,#5a3018);--hatch:light-dark(#d9cfc7,#3c3a3a);
+--sky1:light-dark(#1f120d,#04050b);--sky2:light-dark(#7a3313,#0f1530);--sky3:light-dark(#d2661f,#1d2747);
+--m1:light-dark(#4a2416,#191b26);--m2:light-dark(#2c1610,#121219);--m3:var(--bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fill);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.2vw,46px);margin-bottom:12px}
+h3{font-size:21px;font-weight:600;letter-spacing:0;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute);max-width:62ch;margin-bottom:28px}
+.small{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.top{display:flex;gap:6px 18px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);font-size:15px;scrollbar-width:none}
+nav.top a{flex:none;color:var(--ink);text-decoration:none;padding:10px 2px}
+nav.top a:hover{color:var(--acc)}
+nav.top .brand{font-weight:600;margin-right:8px}
+nav.top .brand span{color:var(--acc)}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+/* héros */
+.hero{position:relative;color:#f6efe9;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);overflow:hidden;padding-bottom:0}
+.hero .w{position:relative;z-index:2;display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:200;margin:8px 0 18px}
+.hero h1 b{font-weight:600}
+.hero .lede{color:#e9d9cc}
+.hero .lede strong{color:#fff;font-weight:600}
+.scene{position:absolute;inset:auto 0 0 0;height:62%;z-index:1;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.sun{fill:#f07c2a}.star{fill:#fff;opacity:.7}
+.night{display:none}
+:root[data-theme=dark] .day{display:none}:root[data-theme=dark] .night{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day{display:none}:root:not([data-theme=light]) .night{display:block}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 clamp(36px,5vw,64px);padding:0;list-style:none}
+.figs li{background:rgba(14,10,9,.88);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;backdrop-filter:blur(4px)}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1;color:#fff}
+.figs span{font-size:14px;color:#e4d4c6}
+.phone{position:relative;width:min(290px,64vw);margin:0 auto;padding:9px;border-radius:38px;background:#121214;box-shadow:0 0 0 1px #2c2c30,0 30px 60px -20px rgba(0,0,0,.6)}
+.phone img{border-radius:30px;width:100%;height:auto;aspect-ratio:540/1170}
+.phone::after{content:"";position:absolute;top:22px;left:26px;width:12px;height:12px;border-radius:50%;background:#050505;box-shadow:0 0 0 2px #1e1e22}
+.stand{padding-bottom:clamp(28px,4vw,56px)}
+@media(max-width:899px){.hero .w{grid-template-columns:minmax(0,1fr)}.stand{order:2}.figs{order:3}.phone{width:min(230px,58vw)}}
+/* sections */
+.alt{background:var(--card)}
+.cols{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 8px}
+.seg i{height:38px;border-radius:6px;background:var(--hatch);position:relative;overflow:hidden}
+.seg i b{position:absolute;inset:auto 0 0 0;background:var(--fill)}
+.seg span{font-size:13px;color:var(--mute);text-align:center}
+.slist{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.slist li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.tag{font-size:13px;white-space:nowrap;padding:1px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);align-self:start}
+.tag.tel{background:var(--fill);border-color:var(--fill);color:#1a0e06}
+.tag.part{background:var(--soft);border-color:transparent;color:var(--ink)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--hatch)}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:0;padding:0;list-style:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.works{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:36px}
+@media(max-width:899px){.works{grid-template-columns:minmax(0,1fr)}}
+.works ul{list-style:none;margin:10px 0 0;padding:0}
+.works li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.works li .tag,.slist .tag{flex:none}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--hatch);overflow:hidden}
+.bar b{display:block;height:100%;background:var(--fill);border-radius:7px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 8.5em}.row .bar{grid-column:1/-1;grid-row:2}}
+/* captures */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.gal figure{flex:none;width:clamp(170px,20vw,230px);margin:0;scroll-snap-align:start}
+.gal .phone{width:100%;padding:6px;border-radius:26px}
+.gal .phone img{border-radius:21px}
+.gal .phone::after{top:14px;left:16px;width:8px;height:8px}
+.gal figcaption{font-size:14px;margin-top:10px;line-height:1.4}
+.gal figcaption b{display:block;font-weight:600}
+.gal figcaption span{color:var(--mute)}
+.galnav{display:flex;gap:10px;justify-content:flex-end}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+/* tableaux */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{font-weight:600;font-size:14px;color:var(--mute);border-top:0}
+td.m{font-weight:600}
+.v{font-size:13px;white-space:nowrap;padding:2px 10px;border-radius:99px;display:inline-block}
+.v.o{background:var(--fill);color:#1a0e06}.v.a{background:var(--hatch);color:var(--ink)}.v.e{border:1px solid var(--line);color:var(--mute)}
+sup{font-size:11px;color:var(--mute)}
+.sources{font-size:14px;color:var(--mute);margin-top:18px}
+.sources ol{padding-left:22px;margin:6px 0 0}
+@media(max-width:600px){table{font-size:13.5px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stk td{display:block;position:relative;border:0;padding:3px 0 3px 7.5em}.stk td::before{content:attr(data-l);position:absolute;left:0;top:4px;width:7em;color:var(--mute);font-size:13px;line-height:1.3}.stk td:first-child{padding-left:0;font-size:16px}.stk td:first-child::before{content:none}}
+/* plan */
+.weeks{display:grid;gap:4px;margin:18px 0 10px}
+.wk{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 10em;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wk .h{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.wk .h b{display:block;color:var(--ink);font-weight:600}
+.wk .t{font-size:15px}.wk .t b{display:block}.wk .t span{color:var(--mute);font-size:14px}
+.track{height:26px;position:relative}
+.track .tot{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--hatch);overflow:hidden;display:flex}
+.track .usr{height:100%;background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 11px)}
+.track .done{height:100%;background:var(--fill)}
+@media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr);gap:6px}.wk .h b{display:inline;margin-right:8px}}
+.wkd{columns:3 300px;column-gap:16px;margin-top:28px}
+.wkd section{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;break-inside:avoid;margin-bottom:16px}
+.alt .wkd section{background:var(--bg)}
+.wkd h3{font-size:17px;margin-bottom:4px}
+.wkd ul{list-style:none;padding:0;margin:8px 0 0}
+.wkd li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.wkd li .meta{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.oos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding:0;list-style:none;margin:14px 0 0}
+.oos li{border-left:3px solid var(--line);padding:4px 0 4px 14px;font-size:15px}
+.oos b{display:block}
+/* indicateurs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:18px 0 28px}
+.kpis div{border-top:2px solid var(--ink);padding-top:8px}
+.kpis b{display:block;font-size:clamp(26px,3vw,34px);font-weight:300;line-height:1.1}
+.kpis span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:899px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.cols-chart{position:relative;display:flex;align-items:flex-end;gap:8px;height:220px;margin:34px 0 6px;border-bottom:1px solid var(--ink)}
+.cols-chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cols-chart .c i{display:block;width:100%;max-width:56px;background:var(--fill);border-radius:5px 5px 0 0}
+.cols-chart .c em{font-style:normal;font-size:13px;margin-bottom:4px;white-space:nowrap}
+.xl{display:flex;gap:8px;font-size:13px;color:var(--mute)}.xl span{flex:1;text-align:center;white-space:nowrap}
+.ref{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.75}
+.ref span{position:absolute;right:0;top:-24px;font-size:13px;background:var(--bg);padding:0 4px;white-space:nowrap}
+.alt .ref span{background:var(--card)}
+.ref.need{border-color:var(--acc)}
+.legend i.k{width:22px;height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:4px}.legend i.k.need{border-color:var(--acc)}
+.mini{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:30px 14px;align-items:end;margin-top:30px}
+.mini .lab{font-size:14px;align-self:center}
+.mini .cs{display:flex;gap:6px;align-items:flex-end;height:64px;border-bottom:1px solid var(--line)}
+.mini .cs i{flex:1;background:var(--fill);border-radius:3px 3px 0 0;position:relative;min-height:1px}
+.mini .cs i.q{background:var(--mute)}
+.mini .cs i em{position:absolute;top:-19px;left:0;right:0;text-align:center;font-style:normal;font-size:12.5px;color:var(--ink)}
+.mini .xl{grid-column:2}
+details{margin-top:14px;font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acc)}
+.cta{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+@media(max-width:899px){.cta{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:var(--fill);color:#1a0e06;font-weight:600;text-decoration:none}
+.cta ul{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:none}
+@media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(60px)}to{transform:none}}}
+
+.shell-hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;align-items:start;margin-top:28px}
+@media (max-width:760px){.shell-hero{grid-template-columns:minmax(0,1fr)}}
+.shell-film{margin:0}
+.shell-film .phone video{display:block;border-radius:30px;width:100%;height:auto;aspect-ratio:392/850;background:#17171A}
+.shell-film figcaption{margin-top:12px;text-align:center}
+.shell-film button{margin-top:8px}
+.shell-hero ul{padding-left:20px}
+.shell-hero li{margin:0 0 10px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <a class="brand" href="../">Oxyde<span>Os</span></a>
+  <a href="../#projet">Le projet</a>
+  <a href="../#marche">Ce qui marche</a>
+  <a href="./" aria-current="page">Oxyde Shell</a>
+  <a href="../#android">Face à Android</a>
+  <a href="../#plan">Vers la 1.0</a>
+  <a href="../tableau-de-bord.html">Tableau de bord</a>
+</nav>
+<main>
+<section class="band" id="shell" aria-labelledby="h-shell">
+  <div class="w">
+    <h1 id="h-shell">Oxyde Shell</h1>
+    <p class="lede">L'interface d'OxydeOs qui vient. L'écran est une pile de tuiles, du noir vers l'orange du logo&nbsp;: l'Accueil en haut, puis <strong>une tuile par application</strong>. Le pouce fait tourner la pile comme une molette et la tuile sous le doigt grossit, comme sous une loupe. On lâche, elle se cale et montre son résumé et ses notifications&nbsp;; on la touche, elle s'ouvre en plein écran, dans sa couleur.</p>
+    <div class="shell-hero">
+      <figure class="shell-film">
+        <div class="phone"><video id="film" src="pile.mp4" poster="pile-affiche.jpg" width="392" height="850" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de la maquette, 18 secondes, sans son : le pouce fait tourner la pile, Mail se cale puis s'ouvre en plein écran et se referme en tirant son en-tête, puis la pile file jusqu'à Réglages, où deux réglages rapides changent."></video></div>
+        <figcaption class="small">La maquette en mouvement, 18&nbsp;s, sans son.<br><button type="button" class="chip" id="film-btn" aria-pressed="false">Mettre en pause</button></figcaption>
+      </figure>
+      <div>
+        <h2>Ce qui change</h2>
+        <ul>
+          <li>La pile défile <b>comme une molette</b>, avec de l'élan, et se cale sur la tuile la plus proche. Un filet le long du bord droit dit où l'on est.</li>
+          <li>Chaque tuile est <b>posée sur la précédente, avec son ombre</b>&nbsp;; la plus proche de la tuile calée est la plus haute, les suivantes un peu moins.</li>
+          <li>Une tuile calée montre <b>son résumé et ses notifications</b>&nbsp;; un glissé vers la droite efface une notification. La tuile Réglages offre huit réglages rapides.</li>
+          <li>La tuile touchée s'ouvre en <b>plein écran, dans sa couleur</b>&nbsp;; on la referme en tirant son en-tête vers le bas. Seul le Navigateur garde les couleurs de la page, dans un cadre.</li>
+          <li>L'Accueil réunit l'heure, les notifications, les réglages rapides, la batterie et le stockage, et <b>toutes les applications</b> avec une recherche.</li>
+          <li>La barre du bas garde trois places&nbsp;: <b>Retour, Accueil, Pile</b>. Un appui long de 600&nbsp;ms sur la touche marche ouvre Éteindre et Redémarrer.</li>
+        </ul>
+        <p class="small">Maquette v0.6 du 16 décembre 2026, travaillée en atelier, avec des données d'exemple. <b>Le téléphone affiche encore l'interface précédente</b>&nbsp;: la pile y arrive étape par étape après validation. <a href="prototype.html">Essayer la maquette</a>, au doigt sur un téléphone ou à la souris&nbsp;; les flèches haut et bas font tourner la pile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="ecrans" aria-labelledby="h-ecrans">
+  <div class="w">
+    <h2 id="h-ecrans">Les écrans</h2>
+    <div class="gal" tabindex="0" aria-label="Écrans de la maquette, défilement horizontal">
+      <figure><div class="phone"><img src="../ecrans/01-verrou.jpg" width="540" height="1170" loading="lazy" alt="Maquette de l'écran verrouillé : le logo OxydeOs, l'heure, la date et quatre notifications groupées par application, sans leur contenu."></div><figcaption><b>Écran verrouillé</b><span>Le logo, l'heure et les notifications groupées par application ; leur contenu reste caché par défaut.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/02-repos.jpg" width="540" height="1170" loading="lazy" alt="Maquette de la pile au repos : l'Accueil calé en haut avec l'heure, puis Agenda, Horloge, Messages, Mail, Téléphone, Cartes et Météo, posées les unes sur les autres, de moins en moins hautes."></div><figcaption><b>La pile au repos</b><span>L'Accueil calé en haut ; chaque tuile est posée sur la précédente, avec son ombre, de moins en moins haute.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/03-loupe.jpg" width="540" height="1170" loading="lazy" alt="Maquette de la loupe : Horloge grossit sous le pouce et montre son minuteur ; ses voisines grossissent un peu."></div><figcaption><b>La loupe</b><span>Sous le pouce, la tuile grossit et montre son résumé.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/04-repere.jpg" width="540" height="1170" loading="lazy" alt="Maquette du repère : Authentificateur calé au milieu de la pile, un filet blanc le long du bord droit."></div><figcaption><b>Le repère de position</b><span>Un filet le long du bord droit dit où l'on est dans la pile pendant le mouvement.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/05-mail.jpg" width="540" height="1170" loading="lazy" alt="Maquette de la tuile Mail calée : 2 non lus et deux notifications, Club de vélo et Banque."></div><figcaption><b>Mail calé</b><span>« 2 non lus » et ses notifications, à glisser vers la droite pour les effacer.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/06-reglages.jpg" width="540" height="1170" loading="lazy" alt="Maquette de la tuile Réglages calée en bas de la pile, orange : huit réglages rapides et la batterie."></div><figcaption><b>Réglages calé</b><span>Huit réglages rapides dans la tuile.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/12-arc-en-ciel.jpg" width="540" height="1170" loading="lazy" alt="Maquette de la pile en arc-en-ciel : Agenda rouge, Horloge orange, Messages jaune calée, puis Mail, Téléphone et Cartes du jaune au vert."></div><figcaption><b>Pile arc-en-ciel</b><span>Une couleur par tuile, au choix, toujours lisible.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/07-fiche-mail.jpg" width="540" height="1170" loading="lazy" alt="Maquette de Mail en plein écran sur le brun de sa tuile : la boîte de réception, puis la barre Retour, Accueil, Pile."></div><figcaption><b>Mail en plein écran</b><span>L'application prend la couleur de sa tuile ; on la referme en tirant son en-tête.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/08-navigateur.jpg" width="540" height="1170" loading="lazy" alt="Maquette du Navigateur : la page web garde son fond blanc, dans un cadre à la couleur de la tuile."></div><figcaption><b>Navigateur</b><span>La page web garde ses couleurs, dans un cadre à la couleur de la tuile.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/09-accueil.jpg" width="540" height="1170" loading="lazy" alt="Maquette de l'Accueil en plein écran : l'heure, des raccourcis et les notifications de chaque application."></div><figcaption><b>Accueil en plein écran</b><span>Heure, notifications, réglages rapides, batterie et stockage, toutes les applications.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/10-reglages-pile.jpg" width="540" height="1170" loading="lazy" alt="Maquette de Réglages › Pile sur fond orange : l'ordre, les couleurs des tuiles et l'ordre manuel."></div><figcaption><b>Réglages › Pile</b><span>Ordre (notifications, usage, à la main), couleur, tuiles cachées.</span></figcaption></figure>
+      <figure><div class="phone"><img src="../ecrans/11-reglages-notifs.jpg" width="540" height="1170" loading="lazy" alt="Maquette de Réglages › Notifications : un interrupteur par application ; Mail est silencieuse."></div><figcaption><b>Réglages › Notifications</b><span>Une application silencieuse ne fait plus monter sa tuile.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sur" aria-labelledby="h-sur">
+  <div class="w">
+    <h2 id="h-sur">Sûr par construction</h2>
+    <div class="wkd">
+      <section><h3>Le shell garde la main</h3><ul>
+        <li>La pile est au shell&nbsp;: <b>aucun toucher n'atteint une application</b> tant qu'elle n'est pas en plein écran.</li>
+        <li>Résumés et notifications de la pile sont <b>dessinés par le shell</b>&nbsp;; une application ne dessine jamais hors de sa fiche, et les applications protégées (Authentificateur, Terminal) n'y montrent rien.</li>
+        <li>L'écran verrouillé ne montre <b>ni expéditeur ni sujet</b>, sauf si l'utilisateur l'active dans Réglages.</li>
+        <li>Aucun nouveau droit pour les applications.</li>
+      </ul></section>
+      <section><h3>L'ordre appartient à l'utilisateur</h3><ul>
+        <li>Notifications d'abord, plus utilisées d'abord ou son propre ordre, dans Réglages › Pile. <b>Une application ne choisit jamais sa place</b>, et le compte des ouvertures ne quitte pas le téléphone.</li>
+        <li>Une tuile ne monte <b>qu'une fois</b>, à sa première notification non lue&nbsp;: une application bavarde ne reste pas en haut. Une application rendue silencieuse ne monte plus&nbsp;; « Ne pas déranger » fige l'ordre.</li>
+        <li>Les couleurs gardent leur contraste (4,5:1, 7:1 en contraste élevé), quelle que soit la couleur choisie&nbsp;; les animations réduites sont suivies.</li>
+      </ul></section>
+      <section><h3>Huit étapes</h3><ol class="small" style="padding-left:20px">
+        <li>Le calcul de la pile, testé sur le PC (crate <code>oxyde-pile</code>)</li>
+        <li>La pile dans le shell, la barre Retour, Accueil, Pile</li>
+        <li>L'Accueil</li>
+        <li>La fiche qui s'ouvre et se referme</li>
+        <li>La pile sur le GPU, mesures sur le téléphone</li>
+        <li>Les résumés des applications</li>
+        <li>Réglages › Pile</li>
+        <li>Validation sur le téléphone, puis la pile par défaut</li>
+      </ol><p class="small">Décision&nbsp;: ADR 0109, du 15 décembre 2026.</p></section>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  var v = document.getElementById("film"), b = document.getElementById("film-btn");
+  function etat() { var p = v.paused; b.textContent = p ? "Lire" : "Mettre en pause"; b.setAttribute("aria-pressed", String(p)); }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+  b.addEventListener("click", function () { if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener("play", etat); v.addEventListener("pause", etat); etat();
+})();
+</script>
+</body>
+</html>

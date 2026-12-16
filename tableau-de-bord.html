@@ -711,15 +711,15 @@ nav.tabs .n { font-family: var(--font-body); font-variant-numeric: tabular-nums;
 <div class="wrap">
   <header class="top">
     <div>
-      <p class="eyebrow">Dossier UX · novembre 2026</p>
-      <h2 class="h1">OxydeOs, <span>état des écrans</span></h2>
-      <p class="lede">28 des 36 écrans du système tels qu'ils existaient en novembre (huit, qui montrent un nom de réseau, de personne, de lieu ou un code d'exemple, restent hors de la version publique), classés par parcours, avec ce que nous voulons revoir. Support d'échange pour moderniser l'interface avec un regard d'ergonome.</p>
-      <p class="meta">Pixel 4a · 1080 × 2340 px · rendus par l'aperçu du projet (même code de dessin que le téléphone), données d'exemple</p>
+      <p class="eyebrow">Atelier Oxyde Shell · 16 décembre 2026</p>
+      <h2 class="h1">Oxyde Shell, <span>la nouvelle interface</span></h2>
+      <p class="lede">Les écrans de la maquette v0.6, travaillée en atelier le 16 décembre&nbsp;: la pile de tuiles, les applications en plein écran dans la couleur de leur tuile, l'écran verrouillé et les réglages. Le téléphone affiche encore l'interface précédente&nbsp;: celle-ci y arrive après validation. <a href="shell/">Voir la rubrique Oxyde Shell, en vidéo</a>.</p>
+      <p class="meta">Pixel 4a · maquette interactive · données d'exemple</p>
     </div>
     <div class="hero-phones" aria-hidden="true">
-      <img src="ecrans/1-accueil.jpg" alt="">
-      <img src="ecrans/12-moniteur.jpg" alt="">
-      <img src="ecrans/8b-accord-reseau.jpg" alt="">
+      <img src="ecrans/02-repos.jpg" alt="">
+      <img src="ecrans/07-fiche-mail.jpg" alt="">
+      <img src="ecrans/09-accueil.jpg" alt="">
     </div>
   </header>
 
@@ -1223,109 +1223,59 @@ nav.tabs .n { font-family: var(--font-body); font-variant-numeric: tabular-nums;
 
 const JOURNEYS = [
   {
-    id: "accueil", eyebrow: "Parcours 1", title: "Accueil et navigation",
-    intro: "Ce que l'on voit en allumant le téléphone, comment on trouve une application et comment on revient en arrière.",
+    id: "verrouillage", eyebrow: "Parcours 1", title: "Verrouillage",
+    intro: "Ce que l'on voit en allumant le téléphone, avant le code.",
     shots: [
-      ["1-accueil", "Accueil, crépuscule d'été", "Heure, date, six raccourcis, points de page, recherche."],
-      ["1b-accueil-ete-matin", "Accueil, matin d'été", "Le ciel suit la position réelle du soleil."],
-      ["1c-accueil-ete-midi", "Accueil, midi d'été", ""],
-      ["1d-accueil-hiver-midi", "Accueil, midi d'hiver", ""],
-      ["1e-accueil-nuit", "Accueil, nuit", ""],
-      ["2-applications", "Liste des applications", "Alphabétique, index A-Z à droite, recherche en haut."],
-      ["2b-applications-defilee", "Liste, en fin de défilement", ""],
-      ["18b-agenda-retour-glisse", "Retour : le doigt glisse", "Depuis le bord droit, une flèche apparaît."],
-      ["18c-agenda-retour-pret", "Retour : prêt à lâcher", "La flèche s'allume : lâcher revient en arrière."],
-      ["8b-accord-reseau", "Demande d'accès à Internet", "Au premier usage. Refuser en haut, Autoriser en bas ; un toucher ne compte qu'après 700 ms."],
+      ["01-verrou", "Écran verrouillé", "Logo, heure, notifications groupées par application ; contenu caché par défaut."],
     ],
     notes: [
-      "Plusieurs raccourcis de l'accueil (Téléphone, Messages, Navigateur, Photos, Fichiers) n'ont pas encore d'application.",
-      "Les applications n'ont pas d'icône : une tuile avec leur initiale.",
-      "Le retour se fait depuis le bord droit, à l'inverse d'Android et d'iOS : choix à valider.",
-      "La fenêtre d'accord est dessinée par le système seul, pour qu'une application ne puisse pas l'imiter. Comment le rendre visible pour l'utilisateur ?",
-      "La barre d'état disparaît sur l'accueil ; l'heure y est en très grand, dans la zone que le pouce n'atteint pas.",
-      "À une main, la recherche en bas de l'accueil est bien placée ; la liste des applications commence en haut, hors de portée.",
+      "Afficher le contenu des notifications reste un choix de l'utilisateur (Réglages › Sécurité).",
     ],
   },
   {
-    id: "reglages", eyebrow: "Parcours 2", title: "Réglages",
-    intro: "Wi-Fi, luminosité, batterie, stockage et informations sur le téléphone, sur une seule page qui défile.",
+    id: "pile", eyebrow: "Parcours 2", title: "La pile de tuiles",
+    intro: "L'Accueil en haut, puis une tuile par application ; le pouce fait tourner la pile comme une molette.",
     shots: [
-      ["3-reglages", "Réglages", "Wi-Fi et réseaux, luminosité, batterie, entrées vers Stockage et À propos."],
-      ["3d-reglages-reseaux-defiles", "Réseaux, liste défilée", ""],
-      ["4-reglages-mot-de-passe", "Mot de passe Wi-Fi", "Champ masqué, « Afficher », clavier AZERTY."],
-      ["3b-reglages-stockage", "Stockage", "Place libre et place prise par chaque application."],
-      ["3c-reglages-a-propos", "À propos du téléphone", "Le démarrage non vérifié apparaît en orange."],
+      ["02-repos", "Au repos", "Chaque tuile posée sur la précédente, avec son ombre, de moins en moins haute."],
+      ["03-loupe", "La loupe", "La tuile sous le pouce grossit et montre son résumé."],
+      ["04-repere", "Repère de position", "Un filet le long du bord droit pendant le mouvement."],
+      ["05-mail", "Mail calé", "Résumé et notifications, à glisser vers la droite pour les effacer."],
+      ["06-reglages", "Réglages calé", "Huit réglages rapides dans la tuile."],
+      ["12-arc-en-ciel", "Arc-en-ciel", "Une couleur par tuile, toujours lisible."],
     ],
     notes: [
-      "Tout est sur une page : pas encore de catégories (Son, Affichage, Confidentialité, Accessibilité).",
-      "La liste des réseaux est un petit cadre qui défile à l'intérieur de la page.",
-      "Le bouton Rejoindre est la touche Entrée du clavier : pas de bouton visible dans la page.",
-      "Le retour « ‹ Réglages » est en haut à gauche : le coin le plus difficile à atteindre pour un pouce droit.",
-      "« Non : bootloader déverrouillé » est une information de sécurité au milieu d'une fiche technique.",
+      "Hauteurs dégressives et ombre : à essayer en main pendant la recette du 20 décembre.",
+      "Pas de marge haute fixe : la moitié basse de la tuile calée reste sous le pouce, à vérifier sur le téléphone.",
     ],
   },
   {
-    id: "quotidien", eyebrow: "Parcours 3", title: "Applications du quotidien",
-    intro: "Les outils simples : prendre une note, calculer, chronométrer, noter un rendez-vous.",
+    id: "applications", eyebrow: "Parcours 3", title: "Applications en plein écran",
+    intro: "La tuile touchée s'ouvre en fiche plein écran, dans sa couleur ; on la referme en tirant son en-tête.",
     shots: [
-      ["5-notes", "Notes", "La liste, la plus récente en haut ; + en haut à droite."],
-      ["6-notes-ecriture", "Notes, écriture", "La première ligne sert de titre."],
-      ["7-calculatrice", "Calculatrice", "Le calcul en cours au-dessus du résultat."],
-      ["8-calculatrice-resultat", "Calculatrice, résultat", ""],
-      ["9-horloge", "Horloge", "Heure, secondes en orange, date."],
-      ["10-horloge-chrono", "Chronomètre", "Tours avec temps partiel et total."],
-      ["11-horloge-minuteur", "Minuteur", "Ne fonctionne qu'écran allumé pour l'instant."],
-      ["18-agenda", "Agenda, le mois", "Points sous les jours chargés, évènements du jour en dessous."],
-      ["19-agenda-nouveau", "Agenda, nouvel évènement", "Titre, lieu, jour, heure, durée, rappel par boutons − et +."],
+      ["07-fiche-mail", "Mail", "La couleur de la tuile, recalculée pour rester lisible."],
+      ["08-navigateur", "Navigateur", "La page garde ses couleurs, dans un cadre."],
+      ["09-accueil", "Accueil en plein écran", "Notifications, réglages rapides, batterie, toutes les applications."],
     ],
     notes: [
-      "Chaque application a sa propre façon de créer un élément : + rond orange (Notes, Agenda), pas de bouton ailleurs.",
-      "Les onglets en bas (Horloge, Moniteur, Sécurité) n'ont pas d'icône.",
-      "Agenda : régler l'heure de début par pas, avec − et +, est lent pour un rendez-vous à 22 h.",
-      "Les boutons − et + de l'Agenda et les flèches du mois sont de petites cibles tactiles.",
+      "Le défilement des applications, au doigt, est natif sur le téléphone.",
     ],
   },
   {
-    id: "moniteur", eyebrow: "Parcours 4", title: "Moniteur",
-    intro: "Ce que fait le téléphone : mémoire, processeurs, températures, programmes, batterie, réseau. En lecture seule.",
+    id: "reglages", eyebrow: "Parcours 4", title: "Réglages de la pile",
+    intro: "L'ordre et les couleurs appartiennent à l'utilisateur.",
     shots: [
-      ["12-moniteur", "Ressources", "Mémoire, charge par cœur, température par cœur, sur deux minutes."],
-      ["13-moniteur-lecture", "Lecture au doigt", "Un doigt sur la courbe donne les valeurs à cet instant."],
-      ["14-moniteur-processus", "Processus", "Triés par processeur, mémoire, stockage ou numéro."],
-      ["15-moniteur-oxyde-shell", "Détail d'un processus", "Utilisation, commande, privilèges, ce qu'il voit."],
-      ["16-moniteur-oxyde-wifi", "Détail d'un service confiné", ""],
-      ["17-moniteur-batterie", "Batterie", "Niveau sur 24 h, heure de recharge, ce qui a consommé."],
-      ["17b-moniteur-reseau", "Réseau", "Débit sur deux minutes, puis chaque application."],
-      ["17c-moniteur-reseau-lecture", "Réseau, lecture au doigt", ""],
+      ["10-reglages-pile", "Réglages › Pile", "Ordre, couleur, tuiles cachées."],
+      ["11-reglages-notifs", "Réglages › Notifications", "Une application silencieuse ne fait plus monter sa tuile."],
     ],
     notes: [
-      "Huit courbes de couleur pour huit cœurs : lisible pour un expert, bruit pour les autres.",
-      "Beaucoup de petit texte gris sur fond gris foncé.",
-      "Les applications du réseau sont montrées par leur identifiant technique (org.oxydeos.reader), pas par leur nom.",
-      "Faut-il un premier niveau simple (« le téléphone va bien ») avant les détails ?",
-    ],
-  },
-  {
-    id: "securite", eyebrow: "Parcours 5", title: "Sécurité",
-    intro: "À la place d'un antivirus : ce que chaque application peut faire, l'état du démarrage, le confinement des services et ce que le système a refusé.",
-    shots: [
-      ["20-securite", "Applications", "Chacune avec son niveau : confinée à elle-même, ou accès au système."],
-      ["21-securite-reglages", "Détail d'une application", "Ce qu'elle peut faire, les dossiers qu'elle voit, ses privilèges."],
-      ["22-securite-systeme", "Système", "Démarrage vérifié ou non, et chaque service confiné ou non."],
-      ["23-securite-refus", "Refus", "Ce que le noyau et les hôtes d'applications ont refusé, les plus récents d'abord."],
-    ],
-    notes: [
-      "C'est l'écran qui fait la différence d'OxydeOs, et c'est le plus technique : chemins de fichiers, appels système, privilèges.",
-      "Vert pour « confinée », orange pour « accès au système » et pour les alertes : la même couleur pour un état normal et un problème.",
-      "Un refus n'est pas forcément grave : comment le dire sans inquiéter, et sans banaliser ce qui l'est ?",
-      "Où mettre l'action (retirer un accès) quand on lit une ligne inquiétante ?",
+      "Une tuile ne monte qu'une fois par notification non lue ; « Ne pas déranger » fige l'ordre.",
     ],
   },
 ];
 
 const all = [];
 // Les captures publiques sont celles de data/ecrans.json ; celles-ci montrent un nom de réseau, de personne, de lieu ou un code d'exemple.
-const PRIVES = ["3-reglages", "3d-reglages-reseaux-defiles", "4-reglages-mot-de-passe", "5-notes", "6-notes-ecriture", "18-agenda", "18b-agenda-retour-glisse", "18c-agenda-retour-pret"];
+const PRIVES = [];
 for (const j of JOURNEYS) j.shots = j.shots.filter(x => !PRIVES.includes(x[0]));
 const host = document.getElementById("journeys");
 for (const j of JOURNEYS) {

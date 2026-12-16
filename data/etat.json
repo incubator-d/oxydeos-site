@@ -1,6 +1,6 @@
 {
- "asOf": "16 décembre 2026, ~11 h",
- "head": "main 3283502d",
+ "asOf": "16 décembre 2026, ~13 h",
+ "head": "main e93034e1",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -404,14 +404,6 @@
   [
    "Écrans : le retour par le bord droit",
    "L'inverse d'Android et d'iOS, choix à valider (onglet Écrans)."
-  ],
-  [
-   "Shell : réglages rapides en double",
-   "Les garder aussi dans l'Accueil plein écran, ou seulement dans la tuile et l'application Réglages (atelier, journal n° 18)."
-  ],
-  [
-   "Shell : notifications en boucle",
-   "Une tuile ne monte qu'une fois par notification non lue, une application coupée ne monte plus, « Ne pas déranger » fige l'ordre : à valider (atelier, journal n° 20)."
   ]
  ],
  "gestures": [
