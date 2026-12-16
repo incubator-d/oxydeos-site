@@ -1,5 +1,5 @@
 {
- "ref": "a5b10c80",
+ "ref": "bada5354",
  "date": "2026-12-16",
  "lignes": {
   "rust": 631873,
@@ -12,9 +12,9 @@
  "unsafe_noyau": 216,
  "adr": 109,
  "pr": {
-  "total": 298,
+  "total": 299,
   "fusionnees": 261,
-  "ouvertes": 14,
+  "ouvertes": 15,
   "fermees_sans_fusion": 23
  },
  "issues": {

@@ -181,6 +181,7 @@ footer p{max-width:none}
   <a href="#projet">Le projet</a>
   <a href="#marche">Ce qui marche</a>
   <a href="#interface">L'interface</a>
+  <a href="#pile">La pile</a>
   <a href="#android">Face à Android</a>
   <a href="#plan">Vers la 1.0</a>
   <a href="#deux">La 2.0</a>
@@ -298,7 +299,47 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band alt" id="android" aria-labelledby="h-android">
+<section class="band alt" id="pile" aria-labelledby="h-pile">
+  <div class="w">
+    <h2 id="h-pile">L'interface qui vient&nbsp;: une pile de tuiles</h2>
+    <p class="lede">Décidée le 15 décembre 2026 (ADR 0109), elle remplace la navigation actuelle d'Oxyde Shell. L'écran est une pile&nbsp;: l'Accueil en haut, puis <strong>toutes les applications, une tuile chacune</strong>, dans un ordre qui ne bouge pas, du noir vers l'orange. Le pouce glisse sur la pile et la tuile sous le doigt grossit, comme sous une loupe&nbsp;; au-delà de huit tuiles, la pile défile et cache celles du haut. On lâche, la tuile se cale&nbsp;; on la touche, elle s'ouvre en plein écran.</p>
+    <div class="gal" tabindex="0" aria-label="Maquette de la pile de tuiles, défilement horizontal">
+      <figure><div class="phone"><img src="pile/1-repos.jpg" width="393" height="851" loading="lazy" alt="Maquette de la pile au repos : l'Accueil en grand avec l'heure, puis Mail, Agenda, Cartes, Météo, Navigateur, Appareil photo et Notes en bandes, du noir vers l'orange."></div><figcaption><b>Au repos</b><span>L'Accueil ouvert, les applications en bandes dessous.</span></figcaption></figure>
+      <figure><div class="phone"><img src="pile/2-loupe.jpg" width="393" height="851" loading="lazy" alt="Maquette de la loupe : le pouce entre Agenda et Cartes, les deux tuiles agrandies montrent leur contenu, les autres restent étroites."></div><figcaption><b>La loupe sous le pouce</b><span>Agenda et Cartes grossissent, les autres restent des bandes.</span></figcaption></figure>
+      <figure><div class="phone"><img src="pile/3-defilee.jpg" width="393" height="851" loading="lazy" alt="Maquette de la pile défilée vers le bas : de Notes à Développeur, le Terminal agrandi indique « Contenu masqué dans la pile »."></div><figcaption><b>La pile défilée</b><span>Les tuiles du haut sont cachées ; le Terminal ne montre pas son contenu.</span></figcaption></figure>
+      <figure><div class="phone"><img src="pile/4-plein-ecran.jpg" width="393" height="851" loading="lazy" alt="Maquette de Cartes en plein écran, avec en bas la barre du shell : Retour, Accueil au centre, Pile à droite."></div><figcaption><b>Plein écran</b><span>Cartes ouverte, et la barre du shell : Retour, Accueil, Pile.</span></figcaption></figure>
+    </div>
+    <p class="small">Maquette du 15 décembre, contenu d'exemple&nbsp;: rien de tout cela n'est encore dans le shell. <a href="pile/prototype.html">Essayer la maquette</a>, au doigt sur un téléphone ou avec les flèches haut et bas sur un ordinateur.</p>
+    <div class="wkd">
+      <section><h3>Ce qui change</h3><ul>
+        <li>L'Accueil réunit l'heure, les commandes rapides, les notifications et <b>la liste de toutes les applications</b>, avec une recherche.</li>
+        <li>La barre du bas garde trois places&nbsp;: <b>Retour, Accueil, Pile</b>. Aucune application ne change de taille.</li>
+        <li>Chaque tuile montre un <b>résumé court</b> donné par son application («&nbsp;2 non lus&nbsp;», «&nbsp;15:30&nbsp;»), 24 caractères au plus, dessiné par le shell.</li>
+        <li>La pile défile <b>comme une molette</b>, avec de l'élan, et se cale sur la tuile la plus proche.</li>
+        <li>La tuile touchée s'ouvre en <b>fiche plein écran</b>&nbsp;; on la referme en tirant son en-tête vers le bas.</li>
+      </ul></section>
+      <section><h3>Sûr par construction</h3><ul>
+        <li>La pile est au shell&nbsp;: <b>aucun toucher n'atteint une application</b> tant qu'elle n'est pas en plein écran.</li>
+        <li>Une application ne dessine jamais hors de sa tuile, et le résumé n'est pas une alerte.</li>
+        <li><b>L'ordre appartient à l'utilisateur</b>&nbsp;: une application installée se place à la fin et ne monte jamais d'elle-même&nbsp;; Réglages › Pile pour déplacer ou cacher.</li>
+        <li>Les couleurs gardent leur contraste (4,5:1, 7:1 en contraste élevé)&nbsp;; les animations réduites sont suivies.</li>
+        <li>Aucun nouveau droit pour les applications.</li>
+      </ul></section>
+      <section><h3>Huit étapes</h3><span class="small" id="pile-sum">une à la fois, en semaine S4</span><ol class="small" id="pile-steps" style="padding-left:20px">
+        <li data-e="1">Le calcul de la pile, testé sur le PC (crate <code>oxyde-pile</code>)</li>
+        <li data-e="2">La pile dans le shell, la barre Retour, Accueil, Pile</li>
+        <li data-e="3">L'Accueil</li>
+        <li data-e="4">La fiche qui s'ouvre et se referme</li>
+        <li data-e="5">La pile sur le GPU, mesures sur le téléphone</li>
+        <li data-e="6">Les résumés des applications</li>
+        <li data-e="7">Réglages › Pile</li>
+        <li data-e="8">Validation sur le téléphone, puis la pile par défaut</li>
+      </ol></section>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="android" aria-labelledby="h-android">
   <div class="w">
     <h2 id="h-android">Face à Android sur le même téléphone&nbsp;: plus léger, pas encore aussi sobre</h2>
     <p class="lede">OxydeOs prend 60 fois moins de place sur le stockage, environ 17 fois moins de mémoire, et lit le stockage plus vite en séquentiel. Android reste devant sur la consommation au repos, l'accès aléatoire et le démarrage complet.</p>
@@ -333,7 +374,7 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band" id="plan" aria-labelledby="h-plan">
+<section class="band alt" id="plan" aria-labelledby="h-plan">
   <div class="w">
     <h2 id="h-plan">Vers la 1.0&nbsp;: cinq semaines, <span id="p-total">314 h</span> estimées</h2>
     <p class="lede" id="p-obj">OxydeOs 1.0 : un téléphone entièrement fonctionnel au quotidien sur le Pixel 4a, annoncé publiquement mi-janvier 2027.</p>
@@ -348,7 +389,7 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band alt" id="deux" aria-labelledby="h-deux">
+<section class="band" id="deux" aria-labelledby="h-deux">
   <div class="w">
     <h2 id="h-deux">Après la 1.0&nbsp;: un assistant local</h2>
     <p class="lede">Pour la 2.0, repenser l'usage du téléphone&nbsp;: dire ou écrire ce qu'on veut («&nbsp;est-ce que j'ai des mails&nbsp;?&nbsp;», «&nbsp;réponds-lui que j'arrive à 18&nbsp;h&nbsp;», «&nbsp;l'itinéraire vers la gare&nbsp;») au lieu d'ouvrir des applications et de passer de l'une à l'autre. Le modèle de langage tourne <strong>sur le téléphone, hors ligne</strong>&nbsp;: aucune demande, aucun mail, aucune position ne sort pour le faire tourner.</p>
@@ -382,7 +423,7 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band" id="indicateurs" aria-labelledby="h-ind">
+<section class="band alt" id="indicateurs" aria-labelledby="h-ind">
   <div class="w">
     <h2 id="h-ind">Indicateurs&nbsp;: le rythme passé suffit, de peu</h2>
     <p class="lede" id="i-lede">Le temps passé est estimé d'après les commits ; la vélocité vient des pull requests et des issues du dépôt.</p>
@@ -415,7 +456,7 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section class="band alt" id="detail" aria-labelledby="h-detail">
+<section class="band" id="detail" aria-labelledby="h-detail">
   <div class="w cta">
     <div>
       <h2 id="h-detail">Tout le détail, dans le tableau de bord</h2>
@@ -504,6 +545,16 @@ function galerie(ec) {
     if (vis) for (const x of $("gal-chips").children) x.setAttribute("aria-pressed", x.dataset.g === vis.dataset.p); }, 120); });
 }
 
+function pile(p) {
+  const fait = {};
+  for (const s of p.semaines) for (const it of s.items) { const m = /^ADR 0109, étape (\d+)$/.exec(it.ref || ""); if (m) fait[m[1]] = it.fait || 0; }
+  let n = 0;
+  for (const li of $("pile-steps").children) { const f = fait[li.dataset.e]; if (f === undefined) continue;
+    if (f >= 1) n++;
+    if (f > 0) li.insertAdjacentHTML("beforeend", '<span class="meta"> · ' + (f >= 1 ? "faite" : "faite à " + fr(f * 100, 0) + " %") + "</span>"); }
+  $("pile-sum").textContent = maj(n === 1 ? "une étape faite sur huit" : nb(n) + " étapes faites sur huit") + ", une à la fois.";
+}
+
 function plan(p) {
   const max = Math.max(...p.semaines.map(s => s.h));
   $("p-total").textContent = fr(p.total_h, 0) + " h";
@@ -570,6 +621,7 @@ function tables(code, etat, rec) {
   if (D.code) essai(() => langages(D.code));
   if (D.ecrans) essai(() => galerie(D.ecrans));
   if (D.plan) essai(() => plan(D.plan));
+  if (D.plan) essai(() => pile(D.plan));
   if (D.temps && D.plan) essai(() => temps(D.temps, D.plan));
   if (D.velocite) essai(() => velocite(D.velocite));
   if (D.code && D.etat && D.recette) essai(() => tables(D.code, D.etat, D.recette));
