@@ -1,9 +1,9 @@
 {
  "depuis": "2026-10-30",
- "heures": 410.1,
+ "heures": 415.4,
  "sessions": 59,
  "jours": 38,
- "commits": 2214,
+ "commits": 2241,
  "par_mois": [
   {
    "mois": "2026-10",
@@ -19,7 +19,7 @@
   },
   {
    "mois": "2026-12",
-   "heures": 106.4,
+   "heures": 111.7,
    "sessions": 15,
    "jours": 11
   }
@@ -55,11 +55,11 @@
   },
   {
    "semaine": "2026-12-14",
-   "heures": 42.4
+   "heures": 47.6
   }
  ],
- "rythme_semaine": 59.8,
+ "rythme_semaine": 60.6,
  "jours_ecoules": 48,
  "methode": "commits de la branche par date d'auteur ; moins de 2 h entre deux commits = travail continu ; 30 min de plus par session ; borne basse, le travail des agents en parallèle n'est pas compté deux fois",
- "ref": "6ab0653d"
+ "ref": "a5b10c80"
 }
