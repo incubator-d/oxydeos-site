@@ -1,21 +1,21 @@
 {
- "ref": "d602ce05",
+ "ref": "6ab0653d",
  "date": "2026-12-16",
  "lignes": {
-  "rust": 625283,
+  "rust": 626895,
   "assembleur": 1196,
   "python": 4114,
   "c": 118
  },
  "part_rust": 0.9914,
- "tests": 4836,
- "unsafe_noyau": 213,
+ "tests": 4856,
+ "unsafe_noyau": 215,
  "adr": 109,
  "pr": {
-  "total": 292,
-  "fusionnees": 254,
-  "ouvertes": 18,
-  "fermees_sans_fusion": 20
+  "total": 293,
+  "fusionnees": 257,
+  "ouvertes": 15,
+  "fermees_sans_fusion": 21
  },
  "issues": {
   "fermees": 177,

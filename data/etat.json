@@ -1,6 +1,6 @@
 {
- "asOf": "16 décembre 2026, 1 h",
- "head": "main d602ce05",
+ "asOf": "16 décembre 2026, 2 h 30",
+ "head": "main 6ab0653d",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -273,10 +273,10 @@
   ]
  ],
  "prs": {
-  "total": 292,
-  "merged": 254,
-  "open": 18,
-  "closed": 20,
+  "total": 293,
+  "merged": 257,
+  "open": 15,
+  "closed": 21,
   "byHand": [
    341,
    342,
