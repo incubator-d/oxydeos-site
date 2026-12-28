@@ -1,6 +1,6 @@
 {
- "asOf": "16 décembre 2026, ~13 h",
- "head": "main e93034e1",
+ "asOf": "28 décembre 2026, ~17 h 30",
+ "head": "main a197a36d",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -222,7 +222,7 @@
   ],
   "tout": [
    177,
-   51
+   52
   ]
  },
  "perf": [
@@ -273,10 +273,10 @@
   ]
  ],
  "prs": {
-  "total": 299,
-  "merged": 263,
-  "open": 12,
-  "closed": 24,
+  "total": 321,
+  "merged": 274,
+  "open": 22,
+  "closed": 25,
   "byHand": [
    341,
    342,
@@ -345,7 +345,7 @@
   [
    358,
    "Gel au redémarrage avec keep-log",
-   "correction dans la PR #375, qui attend ton essai ; keep-log désactivé par défaut"
+   "correction dans la PR #375, verte sous QEMU le 28 décembre (lastlog, lastlog-cold) ; l'essai sur le téléphone reste à faire ; keep-log désactivé par défaut"
   ],
   [
    232,
@@ -366,6 +366,21 @@
    209,
    "Gel au premier démarrage après un flash",
    "aucun gel en 18 démarrages, dont 4 premiers après flash ; l'issue reste ouverte"
+  ],
+  [
+   497,
+   "UFS : lecture anticipée d'un flux encore lu",
+   "PR #497, verte sous QEMU le 28 décembre (gicv3, gicv3-el2, smp-gicv3) ; la mesure sur le téléphone reste à faire"
+  ],
+  [
+   492,
+   "UFS : la lecture anticipée n'est plus reprise par erreur",
+   "PR #492 prête côté code (2a895be8) ; la mesure sur le téléphone reste à faire"
+  ],
+  [
+   536,
+   "La pile sur le GPU",
+   "le chemin GPU de la pile faisait redémarrer le téléphone par le chien de garde : coupé par défaut (réglage pile-gpu du shell) ; le correctif du noyau, PR #536, est en relecture d'intégration"
   ]
  ],
  "decisions": [

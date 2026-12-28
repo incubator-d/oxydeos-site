@@ -185,6 +185,31 @@
    "status": "ok",
    "heure": "09:01",
    "par": "Claude (toucher simulé)"
+  },
+  "d-1": {
+   "status": "ok",
+   "heure": "",
+   "par": "l'agent de la pile, sur le téléphone, le 28 décembre (branche shell/pile-maquette)"
+  },
+  "d-2": {
+   "status": "ok",
+   "heure": "",
+   "par": "l'agent de la pile, sur le téléphone, le 28 décembre"
+  },
+  "d-3": {
+   "status": "ok",
+   "heure": "",
+   "par": "relevé par l'agent de la pile, sur le téléphone, le 28 décembre"
+  },
+  "d-4": {
+   "status": "ok",
+   "heure": "",
+   "par": "l'agent de la batterie, sur le téléphone, le 28 décembre"
+  },
+  "d-5": {
+   "status": "ok",
+   "heure": "",
+   "par": "Claude (console USB), sur le téléphone, le 25 décembre"
   }
  }
 }

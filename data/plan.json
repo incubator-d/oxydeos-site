@@ -397,8 +397,8 @@
      "h": 14,
      "user": false,
      "risque": "moyen",
-     "issues": [],
-     "fait": 0.0
+     "fait": 1.0,
+     "issues": []
     },
     {
      "ref": "ADR 0109, étape 3",
@@ -415,8 +415,8 @@
      "h": 6,
      "user": false,
      "risque": "faible",
-     "issues": [],
-     "fait": 0.0
+     "fait": 1.0,
+     "issues": []
     },
     {
      "ref": "ADR 0109, étape 5",
@@ -424,8 +424,8 @@
      "h": 10,
      "user": false,
      "risque": "élevé",
-     "issues": [],
-     "fait": 0.0
+     "fait": 0.5,
+     "issues": []
     },
     {
      "ref": "ADR 0109, étape 6",
@@ -442,8 +442,8 @@
      "h": 4,
      "user": false,
      "risque": "faible",
-     "issues": [],
-     "fait": 0.0
+     "fait": 1.0,
+     "issues": []
     },
     {
      "ref": "ADR 0109, étape 8",
@@ -457,7 +457,7 @@
    ],
    "h": 144,
    "h_user": 16,
-   "h_faites": 51.3
+   "h_faites": 80.3
   },
   {
    "id": "S5",
@@ -568,5 +568,5 @@
  ],
  "total_h": 380,
  "total_user_h": 157,
- "total_faites_h": 140.8
+ "total_faites_h": 169.8
 }
