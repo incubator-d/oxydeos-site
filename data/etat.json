@@ -1,6 +1,6 @@
 {
- "asOf": "29 décembre 2026, ~18 h 15",
- "head": "main 72d6ef49",
+ "asOf": "29 décembre 2026, ~20 h 15",
+ "head": "main 4a06e617",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -274,8 +274,8 @@
  ],
  "prs": {
   "total": 370,
-  "merged": 303,
-  "open": 42,
+  "merged": 308,
+  "open": 37,
   "closed": 25,
   "byHand": [
    341,
@@ -381,6 +381,11 @@
    534,
    "Mises à jour par Internet (ADR 0099)",
    "sur main depuis le 29 décembre : #530, #532, #534, #558, #566 et #576, vérifiées sur le PC et sous QEMU (suite complète verte, 34 sur 34) ; un tour complet sur le téléphone (téléchargement, --stage, redémarrage sur le nouveau système) reste à faire"
+  ],
+  [
+   616,
+   "GPU : attentes juste après une veille, caches hors de chaque image (#464)",
+   "sur main depuis le 29 décembre, vérifié sur le PC et sous QEMU (suite complète verte, 34 sur 34) ; QEMU n'a pas de GPU : deux clients du GPU (hello gpu-two-clients), une veille pendant une attente et une capture d'écran restent à essayer sur le téléphone"
   ]
  ],
  "decisions": [
