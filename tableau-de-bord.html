@@ -1790,6 +1790,10 @@ const SESSIONS = [
           do: "Sur le téléphone, un redémarrage avec keep-log, puis /proc/lastlog.",
           see: "Le journal d'avant le redémarrage est relu, sans gel.",
           log: "QEMU vert le 28 décembre (lastlog, lastlog-cold) ; l'essai sur le téléphone reste à faire." },
+        { id: "d-8", n: "D.8", title: "La pile sur le GPU : du pouce à l'écran (#551)",
+          do: "Sur le téléphone, la pile sur le GPU (le réglage pile-gpu du shell), le pouce qui fait glisser les tuiles, la latence relevée dans le journal du shell.",
+          see: "Quelques millisecondes du pouce à l'écran, une image peu coûteuse, et le GPU qui tient après les veilles.",
+          log: "Mesuré le 28 décembre au soir sur l'image ccacc31a : 4 à 7 ms du pouce à l'écran, 22 ms au pire ; 5 ms de dessin et 1,4 ms d'affichage par image ; le GPU tient après les veilles. La régularité (médiane 27 ms entre deux images) n'était pas bonne ; son correctif est sur main avec #551 le 29, et sa mesure reste à faire sur l'image 6d775dd5." },
       ]},
     ]},
 ];

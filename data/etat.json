@@ -1,6 +1,6 @@
 {
- "asOf": "29 décembre 2026, ~5 h 45",
- "head": "main ac7cbd41",
+ "asOf": "29 décembre 2026, ~8 h",
+ "head": "main ba164bb3",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -222,7 +222,7 @@
   ],
   "tout": [
    177,
-   57
+   58
   ]
  },
  "perf": [
@@ -273,9 +273,9 @@
   ]
  ],
  "prs": {
-  "total": 336,
-  "merged": 288,
-  "open": 23,
+  "total": 342,
+  "merged": 289,
+  "open": 28,
   "closed": 25,
   "byHand": [
    341,
@@ -376,6 +376,11 @@
    492,
    "UFS : la lecture anticipée n'est plus reprise par erreur",
    "PR #492 prête côté code (2a895be8) ; la mesure sur le téléphone reste à faire"
+  ],
+  [
+   551,
+   "Pile sur le GPU, régularité",
+   "sur main le 29 ; 4 à 7 ms du pouce à l'écran mesurés le 28 ; la régularité calée sur le panneau reste à mesurer sur l'image 6d775dd5"
   ]
  ],
  "decisions": [
