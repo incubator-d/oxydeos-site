@@ -1,6 +1,6 @@
 {
- "asOf": "28 décembre 2026, ~17 h 30",
- "head": "main a197a36d",
+ "asOf": "29 décembre 2026, ~1 h 30",
+ "head": "main e2828ce9",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -214,7 +214,7 @@
   ],
   "oxyde-core": [
    73,
-   15
+   16
   ],
   "securite": [
    30,
@@ -222,7 +222,7 @@
   ],
   "tout": [
    177,
-   52
+   53
   ]
  },
  "perf": [
@@ -273,9 +273,9 @@
   ]
  ],
  "prs": {
-  "total": 321,
-  "merged": 274,
-  "open": 22,
+  "total": 333,
+  "merged": 280,
+  "open": 28,
   "closed": 25,
   "byHand": [
    341,
@@ -376,11 +376,6 @@
    492,
    "UFS : la lecture anticipée n'est plus reprise par erreur",
    "PR #492 prête côté code (2a895be8) ; la mesure sur le téléphone reste à faire"
-  ],
-  [
-   536,
-   "La pile sur le GPU",
-   "le chemin GPU de la pile faisait redémarrer le téléphone par le chien de garde : coupé par défaut (réglage pile-gpu du shell) ; le correctif du noyau, PR #536, est en relecture d'intégration"
   ]
  ],
  "decisions": [

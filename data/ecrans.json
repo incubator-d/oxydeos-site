@@ -2,6 +2,36 @@
  "note": "Captures publiques : chacune a été regardée avant d'entrer ici ; aucun nom de réseau, de personne, de lieu, aucun code. publish_site.py refuse toute image de ecrans/ absente de cette liste.",
  "captures": [
   {
+   "fichier": "tel-01-pile.jpg",
+   "titre": "La pile au repos",
+   "legende": "Sur le téléphone : l'Accueil en haut, puis une tuile fine par application, son résumé à droite.",
+   "parcours": "Sur le téléphone"
+  },
+  {
+   "fichier": "tel-02-loupe.jpg",
+   "titre": "La loupe",
+   "legende": "Horloge calée au milieu de la pile ; les tuiles voisines restent fines.",
+   "parcours": "Sur le téléphone"
+  },
+  {
+   "fichier": "tel-03-mail.jpg",
+   "titre": "Mail",
+   "legende": "La boîte de réception, relevée par IMAP en TLS (données de démonstration).",
+   "parcours": "Sur le téléphone"
+  },
+  {
+   "fichier": "tel-04-accueil.jpg",
+   "titre": "Accueil en plein écran",
+   "legende": "Notifications, commandes rapides, luminosité, volume, batterie et stockage.",
+   "parcours": "Sur le téléphone"
+  },
+  {
+   "fichier": "tel-05-agenda.jpg",
+   "titre": "Agenda",
+   "legende": "Le mois en cours, dans la couleur de sa tuile.",
+   "parcours": "Sur le téléphone"
+  },
+  {
    "fichier": "01-verrou.jpg",
    "titre": "Écran verrouillé",
    "legende": "Le logo, l'heure et les notifications groupées par application ; leur contenu reste caché par défaut.",
