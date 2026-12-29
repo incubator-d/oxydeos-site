@@ -1,6 +1,6 @@
 {
- "asOf": "29 décembre 2026, ~1 h 30",
- "head": "main e2828ce9",
+ "asOf": "29 décembre 2026, ~3 h 30",
+ "head": "main ff3d0a66",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -214,15 +214,15 @@
   ],
   "oxyde-core": [
    73,
-   16
+   17
   ],
   "securite": [
    30,
-   6
+   7
   ],
   "tout": [
    177,
-   53
+   56
   ]
  },
  "perf": [
@@ -273,9 +273,9 @@
   ]
  ],
  "prs": {
-  "total": 333,
-  "merged": 280,
-  "open": 28,
+  "total": 336,
+  "merged": 284,
+  "open": 27,
   "closed": 25,
   "byHand": [
    341,
