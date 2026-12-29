@@ -1,6 +1,6 @@
 {
- "asOf": "29 décembre 2026, ~8 h",
- "head": "main ba164bb3",
+ "asOf": "29 décembre 2026, ~11 h",
+ "head": "main b0e076dc",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -210,19 +210,19 @@
  "issues": {
   "oxyde-shell": [
    53,
-   6
+   8
   ],
   "oxyde-core": [
    73,
-   17
+   18
   ],
   "securite": [
    30,
    7
   ],
   "tout": [
-   177,
-   58
+   178,
+   61
   ]
  },
  "perf": [
@@ -273,9 +273,9 @@
   ]
  ],
  "prs": {
-  "total": 342,
-  "merged": 289,
-  "open": 28,
+  "total": 353,
+  "merged": 297,
+  "open": 31,
   "closed": 25,
   "byHand": [
    341,
@@ -378,9 +378,9 @@
    "PR #492 prête côté code (2a895be8) ; la mesure sur le téléphone reste à faire"
   ],
   [
-   551,
-   "Pile sur le GPU, régularité",
-   "sur main le 29 ; 4 à 7 ms du pouce à l'écran mesurés le 28 ; la régularité calée sur le panneau reste à mesurer sur l'image 6d775dd5"
+   534,
+   "Mises à jour par Internet (ADR 0099)",
+   "sur main depuis le 29 décembre : #530, #532, #534, #558, #566 et #576, vérifiées sur le PC et sous QEMU (suite complète verte, 34 sur 34) ; un tour complet sur le téléphone (téléchargement, --stage, redémarrage sur le nouveau système) reste à faire"
   ]
  ],
  "decisions": [
