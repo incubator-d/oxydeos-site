@@ -1,20 +1,20 @@
 {
- "ref": "4a06e617",
+ "ref": "f825d142",
  "date": "2026-12-29",
  "lignes": {
-  "rust": 745081,
+  "rust": 746631,
   "assembleur": 1196,
   "python": 6205,
   "c": 118
  },
  "part_rust": 0.99,
- "tests": 5830,
+ "tests": 5839,
  "unsafe_noyau": 218,
  "adr": 110,
  "pr": {
-  "total": 370,
-  "fusionnees": 308,
-  "ouvertes": 37,
+  "total": 371,
+  "fusionnees": 313,
+  "ouvertes": 33,
   "fermees_sans_fusion": 25
  },
  "issues": {

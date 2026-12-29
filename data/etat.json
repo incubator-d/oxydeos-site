@@ -1,6 +1,6 @@
 {
- "asOf": "29 décembre 2026, ~20 h 15",
- "head": "main 4a06e617",
+ "asOf": "29 décembre 2026, ~22 h",
+ "head": "main f825d142",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -273,9 +273,9 @@
   ]
  ],
  "prs": {
-  "total": 370,
-  "merged": 308,
-  "open": 37,
+  "total": 371,
+  "merged": 313,
+  "open": 33,
   "closed": 25,
   "byHand": [
    341,
@@ -386,6 +386,11 @@
    616,
    "GPU : attentes juste après une veille, caches hors de chaque image (#464)",
    "sur main depuis le 29 décembre, vérifié sur le PC et sous QEMU (suite complète verte, 34 sur 34) ; QEMU n'a pas de GPU : deux clients du GPU (hello gpu-two-clients), une veille pendant une attente et une capture d'écran restent à essayer sur le téléphone"
+  ],
+  [
+   608,
+   "update confiné : les emplacements seuls par /dev/oxyde-slots (#599)",
+   "sur main depuis le 29 décembre, vérifié sur le PC et sous QEMU (suite complète verte, 34 sur 34) ; QEMU n'a pas de partition userdata : l'écriture d'un système par /dev/oxyde-slots reste à essayer sur le téléphone"
   ]
  ],
  "decisions": [
