@@ -1,6 +1,6 @@
 {
- "asOf": "29 décembre 2026, ~22 h",
- "head": "main f825d142",
+ "asOf": "30 décembre 2026, ~1 h 30",
+ "head": "main 331e0de3",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -222,7 +222,7 @@
   ],
   "tout": [
    178,
-   68
+   69
   ]
  },
  "perf": [
@@ -274,8 +274,8 @@
  ],
  "prs": {
   "total": 371,
-  "merged": 313,
-  "open": 33,
+  "merged": 318,
+  "open": 28,
   "closed": 25,
   "byHand": [
    341,
@@ -391,6 +391,16 @@
    608,
    "update confiné : les emplacements seuls par /dev/oxyde-slots (#599)",
    "sur main depuis le 29 décembre, vérifié sur le PC et sous QEMU (suite complète verte, 34 sur 34) ; QEMU n'a pas de partition userdata : l'écriture d'un système par /dev/oxyde-slots reste à essayer sur le téléphone"
+  ],
+  [
+   588,
+   "Verrouillage sans code, images de développement (#586 à #588)",
+   "sur main depuis le 30 décembre ; tests et clippy sur le PC, suite QEMU complète verte (34 sur 34), mais QEMU n'a pas l'option : le glissé, la tuile et l'extinction au redémarrage restent à essayer sur le téléphone (recette D.9)"
+  ],
+  [
+   531,
+   "Un propriétaire par processus, les modes des fichiers",
+   "sur main depuis le 30 décembre ; suite QEMU complète verte (34 sur 34) ; Stockage, les notes et /proc/denials restent à regarder sur le téléphone (recette D.10)"
   ]
  ],
  "decisions": [

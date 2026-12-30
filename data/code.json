@@ -1,25 +1,25 @@
 {
- "ref": "f825d142",
- "date": "2026-12-29",
+ "ref": "331e0de3",
+ "date": "2026-12-30",
  "lignes": {
-  "rust": 746631,
+  "rust": 750233,
   "assembleur": 1196,
   "python": 6205,
   "c": 118
  },
- "part_rust": 0.99,
- "tests": 5839,
+ "part_rust": 0.9901,
+ "tests": 5878,
  "unsafe_noyau": 218,
  "adr": 110,
  "pr": {
   "total": 371,
-  "fusionnees": 313,
-  "ouvertes": 33,
+  "fusionnees": 318,
+  "ouvertes": 28,
   "fermees_sans_fusion": 25
  },
  "issues": {
   "fermees": 178,
-  "ouvertes": 68
+  "ouvertes": 69
  },
  "labels": {
   "oxyde-shell": [
