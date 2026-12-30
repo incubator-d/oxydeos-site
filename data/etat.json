@@ -1,6 +1,6 @@
 {
- "asOf": "30 décembre 2026, ~1 h 30",
- "head": "main 331e0de3",
+ "asOf": "30 décembre 2026, ~3 h 20",
+ "head": "main 141ed413",
  "perfAndroid": [
   [
    "UFS, lecture séquentielle",
@@ -274,8 +274,8 @@
  ],
  "prs": {
   "total": 371,
-  "merged": 318,
-  "open": 28,
+  "merged": 319,
+  "open": 27,
   "closed": 25,
   "byHand": [
    341,
@@ -401,6 +401,11 @@
    531,
    "Un propriétaire par processus, les modes des fichiers",
    "sur main depuis le 30 décembre ; suite QEMU complète verte (34 sur 34) ; Stockage, les notes et /proc/denials restent à regarder sur le téléphone (recette D.10)"
+  ],
+  [
+   529,
+   "Shell et hôtes scellés : la vue du shell (#443), le code des applications scellé",
+   "sur main depuis le 30 décembre ; suite QEMU complète verte (34 sur 34) ; l'ouverture des applications et le Terminal restent à essayer sur le téléphone"
   ]
  ],
  "decisions": [
